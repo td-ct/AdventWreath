@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07110f">
   <title>Adventskranz 3D – Wachs & Wärme</title>
   <style>
-    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#07110f;color:#f7f0e4;font-synthesis:none}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:radial-gradient(circle at 50% 35%,#18332b 0%,#07110f 65%)}button,select,input{font:inherit}button{color:inherit}#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}#ui{position:fixed;inset:0;z-index:5;pointer-events:none;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:space-between}.topbar,.bottombar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.bottombar{align-items:flex-end}.panel{pointer-events:auto;border:1px solid rgba(255,240,214,.13);background:linear-gradient(145deg,rgba(14,28,24,.88),rgba(8,17,15,.76));box-shadow:0 18px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px}.brand{max-width:360px;padding:18px 22px}.eyebrow{margin:0 0 7px;color:#d7b77a;font-size:10px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,44px);font-weight:500;line-height:1;letter-spacing:-.035em}.brand p:last-child{margin:10px 0 0;color:#b8c5bd;font-size:12px;line-height:1.5}.controls{width:312px;padding:16px}.controlHeader{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.controlHeader h2,.statusHeader h2{margin:0;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#d9e2dc}.iconButton{width:30px;height:30px;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(255,255,255,.05);cursor:pointer}.iconButton:hover{background:rgba(255,255,255,.12)}.label{display:block;margin:13px 0 7px;color:#93a79b;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.toolGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tool{min-height:60px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.035);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:border-color .2s,background .2s,transform .2s}.tool:hover{transform:translateY(-1px);background:rgba(255,255,255,.075)}.tool.active{border-color:#d7b77a;background:rgba(215,183,122,.13);box-shadow:inset 0 0 0 1px rgba(215,183,122,.15)}.toolIcon{font-size:21px;line-height:1;filter:saturate(.8)}.tool span:last-child{font-size:10px;font-weight:650}.speedButton{width:100%;margin-top:12px;padding:11px 13px;border:1px solid rgba(215,183,122,.28);border-radius:12px;background:linear-gradient(135deg,rgba(215,183,122,.14),rgba(215,183,122,.05));display:flex;align-items:center;justify-content:space-between;cursor:pointer}.speedButton:hover{border-color:rgba(215,183,122,.6)}.speedButton span{color:#c8d2cb;font-size:11px}.speedButton strong{color:#f3d89d;font-size:18px;font-variant-numeric:tabular-nums}.speedButton.fast strong{color:#ffbd69;text-shadow:0 0 18px rgba(255,157,54,.45)}.windRow{display:flex;justify-content:space-between;align-items:center}.windRow output{color:#e7c88f;font-size:10px;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#d7b77a;cursor:pointer}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}select,.secondary{width:100%;min-height:36px;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:#12231e;padding:7px 10px;font-size:11px}.secondary{cursor:pointer}.secondary:hover,select:hover{border-color:rgba(255,255,255,.28)}#candleTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.candleTab{position:relative;height:31px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.025);color:#8fa197;font-size:11px;cursor:pointer}.candleTab::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--candle);vertical-align:1px}.candleTab.active{color:#fff5e5;border-color:rgba(215,183,122,.55);background:rgba(215,183,122,.09)}.candleTab.burning::after{content:"";position:absolute;top:4px;right:5px;width:4px;height:7px;border-radius:70% 30% 60% 40%;background:#ffb23e;box-shadow:0 0 8px #ff7b22;transform:rotate(12deg)}.status{width:310px;padding:16px 18px}.statusHeader{display:flex;align-items:center;justify-content:space-between;gap:12px}#candleState{display:flex;align-items:center;gap:6px;color:#d7b77a;font-size:11px}#candleState::before{content:"";width:6px;height:6px;border-radius:50%;background:#718079}#candleState.burning{color:#ffc56e}#candleState.burning::before{background:#ff9d2e;box-shadow:0 0 10px #ff7b22}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:15px}.metric span{display:block;color:#81958a;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.metric strong{display:block;margin-top:3px;color:#edf2ed;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums}.progressTrack{height:3px;margin-top:14px;overflow:hidden;border-radius:3px;background:rgba(255,255,255,.08)}#burnProgress{width:100%;height:100%;transform-origin:left;background:linear-gradient(90deg,#f0e6d2,#b62c3c,#e7bd72);transition:transform .15s linear}.progressLabel{display:flex;justify-content:space-between;margin-top:6px;color:#71867a;font-size:9px}#hint{pointer-events:none;align-self:center;max-width:min(520px,48vw);margin-bottom:4px;padding:10px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(5,13,11,.7);backdrop-filter:blur(12px);color:#c3d0c7;font-size:11px;line-height:1.45;text-align:center}#hint strong{color:#f0d49c;font-weight:650}#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#07110f;transition:opacity .45s}#loading.done{opacity:0;pointer-events:none}.loadingInner{max-width:420px;padding:30px;color:#b8c5bd;font-size:13px;line-height:1.6;text-align:center}.spinner{width:34px;height:34px;margin:0 auto 18px;border:2px solid rgba(215,183,122,.18);border-top-color:#d7b77a;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}dialog{width:min(580px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;border:1px solid rgba(215,183,122,.25);border-radius:20px;background:#0d1d18;color:#dce5de;padding:26px;box-shadow:0 30px 100px #000}dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(5px)}dialog h2{margin:0 0 14px;font-family:Georgia,serif;font-weight:500;color:#f4e7cf}dialog h3{margin:20px 0 7px;color:#d7b77a;font-size:12px;text-transform:uppercase;letter-spacing:.1em}dialog p,dialog li{color:#aebebb;font-size:13px;line-height:1.65}dialog ul{padding-left:19px}dialog .secondary{margin-top:14px}@media(max-width:760px){#ui{padding:12px}.brand{max-width:230px;padding:13px 15px}.brand p:last-child,.eyebrow{display:none}h1{font-size:25px}.controls{width:250px;padding:12px}.status{width:240px;padding:12px 14px}.metrics{gap:7px}.metric strong{font-size:12px}#hint{position:fixed;left:50%;bottom:220px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px)}.tool{min-height:50px}.toolIcon{font-size:18px}}@media(max-width:520px){.topbar{gap:8px}.brand{max-width:120px}.brand h1{font-size:20px}.controls{width:206px}.status{width:206px}.metric span{font-size:8px}#hint{bottom:214px;font-size:10px}.label{margin-top:9px}.tool span:last-child{font-size:9px}}
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#07110f;color:#f7f0e4;font-synthesis:none}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:radial-gradient(circle at 50% 35%,#18332b 0%,#07110f 65%)}button,select,input{font:inherit}button{color:inherit}#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}#ui{position:fixed;inset:0;z-index:5;pointer-events:none;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:space-between}.topbar,.bottombar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.bottombar{align-items:flex-end}.panel{pointer-events:auto;border:1px solid rgba(255,240,214,.13);background:linear-gradient(145deg,rgba(14,28,24,.88),rgba(8,17,15,.76));box-shadow:0 18px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px}.brand{max-width:360px;padding:18px 22px}.eyebrow{margin:0 0 7px;color:#d7b77a;font-size:10px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,44px);font-weight:500;line-height:1;letter-spacing:-.035em}.brand p:last-child{margin:10px 0 0;color:#b8c5bd;font-size:12px;line-height:1.5}.controls{width:312px;padding:16px}.controlHeader{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.controlHeader h2,.statusHeader h2{margin:0;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#d9e2dc}.iconButton{width:30px;height:30px;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(255,255,255,.05);cursor:pointer}.iconButton:hover{background:rgba(255,255,255,.12)}.label{display:block;margin:13px 0 7px;color:#93a79b;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.toolGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.tool{min-height:60px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.035);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:border-color .2s,background .2s,transform .2s}.tool:hover{transform:translateY(-1px);background:rgba(255,255,255,.075)}.tool.active{border-color:#d7b77a;background:rgba(215,183,122,.13);box-shadow:inset 0 0 0 1px rgba(215,183,122,.15)}.toolIcon{font-size:21px;line-height:1;filter:saturate(.8)}.tool span:last-child{font-size:10px;font-weight:650}.speedButton{width:100%;margin-top:12px;padding:11px 13px;border:1px solid rgba(215,183,122,.28);border-radius:12px;background:linear-gradient(135deg,rgba(215,183,122,.14),rgba(215,183,122,.05));display:flex;align-items:center;justify-content:space-between;cursor:pointer}.speedButton:hover{border-color:rgba(215,183,122,.6)}.speedButton span{color:#c8d2cb;font-size:11px}.speedButton strong{color:#f3d89d;font-size:18px;font-variant-numeric:tabular-nums}.speedButton.fast strong{color:#ffbd69;text-shadow:0 0 18px rgba(255,157,54,.45)}.windRow{display:flex;justify-content:space-between;align-items:center}.windRow output{color:#e7c88f;font-size:10px;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#d7b77a;cursor:pointer}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}select,.secondary{width:100%;min-height:36px;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:#12231e;padding:7px 10px;font-size:11px}.secondary{cursor:pointer}.secondary:hover,select:hover{border-color:rgba(255,255,255,.28)}#candleTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.candleTab{position:relative;height:31px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.025);color:#8fa197;font-size:11px;cursor:pointer}.candleTab::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--candle);vertical-align:1px}.candleTab.active{color:#fff5e5;border-color:rgba(215,183,122,.55);background:rgba(215,183,122,.09)}.candleTab.burning::after{content:"";position:absolute;top:4px;right:5px;width:4px;height:7px;border-radius:70% 30% 60% 40%;background:#ffb23e;box-shadow:0 0 8px #ff7b22;transform:rotate(12deg)}.status{width:310px;padding:16px 18px}.statusHeader{display:flex;align-items:center;justify-content:space-between;gap:12px}#candleState{display:flex;align-items:center;gap:6px;color:#d7b77a;font-size:11px}#candleState::before{content:"";width:6px;height:6px;border-radius:50%;background:#718079}#candleState.burning{color:#ffc56e}#candleState.burning::before{background:#ff9d2e;box-shadow:0 0 10px #ff7b22}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:15px}.metric span{display:block;color:#81958a;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.metric strong{display:block;margin-top:3px;color:#edf2ed;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums}.progressTrack{height:3px;margin-top:14px;overflow:hidden;border-radius:3px;background:rgba(255,255,255,.08)}#burnProgress{width:100%;height:100%;transform-origin:left;background:linear-gradient(90deg,#f0e6d2,#b62c3c,#e7bd72);transition:transform .15s linear}.progressLabel{display:flex;justify-content:space-between;margin-top:6px;color:#71867a;font-size:9px}#hint{pointer-events:none;align-self:center;max-width:min(520px,48vw);margin-bottom:4px;padding:10px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(5,13,11,.7);backdrop-filter:blur(12px);color:#c3d0c7;font-size:11px;line-height:1.45;text-align:center}#hint strong{color:#f0d49c;font-weight:650}#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#07110f;transition:opacity .45s}#loading.done{opacity:0;pointer-events:none}.loadingInner{max-width:420px;padding:30px;color:#b8c5bd;font-size:13px;line-height:1.6;text-align:center}.spinner{width:34px;height:34px;margin:0 auto 18px;border:2px solid rgba(215,183,122,.18);border-top-color:#d7b77a;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}dialog{width:min(580px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;border:1px solid rgba(215,183,122,.25);border-radius:20px;background:#0d1d18;color:#dce5de;padding:26px;box-shadow:0 30px 100px #000}dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(5px)}dialog h2{margin:0 0 14px;font-family:Georgia,serif;font-weight:500;color:#f4e7cf}dialog h3{margin:20px 0 7px;color:#d7b77a;font-size:12px;text-transform:uppercase;letter-spacing:.1em}dialog p,dialog li{color:#aebebb;font-size:13px;line-height:1.65}dialog ul{padding-left:19px}dialog a{color:#e7c88f}dialog .secondary{margin-top:14px}@media(max-width:760px){#ui{padding:12px}.brand{max-width:230px;padding:13px 15px}.brand p:last-child,.eyebrow{display:none}h1{font-size:25px}.controls{width:250px;padding:12px}.status{width:240px;padding:12px 14px}.metrics{gap:7px}.metric strong{font-size:12px}#hint{position:fixed;left:50%;bottom:220px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px)}.tool{min-height:50px}.toolIcon{font-size:18px}}@media(max-width:520px){.topbar{gap:8px}.brand{max-width:120px}.brand h1{font-size:20px}.controls{width:206px}.status{width:206px}.metric span{font-size:8px}#hint{bottom:214px;font-size:10px}.label{margin-top:9px}.tool span:last-child{font-size:9px}}
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -23,10 +23,13 @@
           <button class="tool active" data-tool="finger" aria-pressed="true"><span class="toolIcon" aria-hidden="true">☝</span><span>Finger</span></button>
           <button class="tool" data-tool="lighter" aria-pressed="false"><span class="toolIcon" aria-hidden="true">♨</span><span>Feuerzeug</span></button>
           <button class="tool" data-tool="base" aria-pressed="false"><span class="toolIcon" aria-hidden="true">↔</span><span>Fuß</span></button>
+          <button class="tool" data-tool="stack" aria-pressed="false"><span class="toolIcon" aria-hidden="true">⇧</span><span>Aufsetzen</span></button>
         </div>
-        <button class="speedButton" id="speedButton" title="Schaltet zwischen 1×, 10× und 50× um"><span>Abbrand-Tempo</span><strong id="speedValue">1×</strong></button>
+        <button class="speedButton" id="speedButton" title="Schaltet zwischen 1×, 10×, 50×, 100× und 250× um"><span>Abbrand-Tempo</span><strong id="speedValue">1×</strong></button>
         <div class="windRow"><label class="label" for="windSlider">Wind + zufällige Böen</label><output id="windValue" for="windSlider">0,6 m/s</output></div>
         <input id="windSlider" type="range" min="0" max="6" step="0.1" value="0.6" aria-label="Grundwind in Meter pro Sekunde">
+        <div class="windRow"><label class="label" for="diameterSlider">Kerzen-Durchmesser</label><output id="diameterValue" for="diameterSlider">42 mm</output></div>
+        <input id="diameterSlider" type="range" min="22" max="72" step="2" value="42" aria-label="Kerzendurchmesser in Millimetern">
         <div class="row">
           <label><span class="label">Kerzen</span><select id="candleCount" aria-label="Anzahl der Kerzen"><option value="4">Vier</option><option value="3">Drei</option><option value="2">Zwei</option><option value="1">Eine</option></select></label>
           <label><span class="label">Szene</span><button class="secondary" id="resetButton">Zurücksetzen</button></label>
@@ -41,11 +44,11 @@
           <div class="metric"><span>Wachs oben</span><strong id="waxTemperature">22 °C</strong></div>
           <div class="metric"><span>Docht</span><strong id="wickTemperature">22 °C</strong></div>
           <div class="metric"><span>Flamme</span><strong id="flameTemperature">–</strong></div>
-          <div class="metric"><span>Roter Überzug</span><strong id="coatingRemaining">100 %</strong></div>
+          <div class="metric"><span>Roter Mantel</span><strong id="coatingRemaining">100 %</strong></div>
           <div class="metric"><span>Wand oben</span><strong id="wallThickness">massiv</strong></div>
           <div class="metric"><span>Resthöhe</span><strong id="remainingHeight">205 mm</strong></div>
         </div>
-        <div class="progressTrack"><div id="burnProgress"></div></div><div class="progressLabel"><span>abgebrannt</span><span id="burnPercent">0 %</span><span>Original</span></div>
+        <div class="progressTrack"><div id="burnProgress"></div></div><div class="progressLabel"><span>abgebrannt</span><span id="burnPercent">0 %</span><span id="burnTimeEstimate">–</span></div>
       </section>
       <div id="hint" aria-live="polite"><strong>Finger:</strong> warmes Wachs drücken, zum Ritzen ziehen. Leere Fläche zieht die Kamera.</div>
     </div>
@@ -53,10 +56,12 @@
   <dialog id="helpDialog">
     <h2>Bedienung & Modell</h2>
     <p>Ziehe auf einer freien Fläche, um den Kranz aus jedem Winkel zu betrachten. Mausrad oder zwei Finger zoomen.</p>
-    <h3>Feuerzeug</h3><p>Halte den Docht einer beliebigen Kerze gedrückt, bis genug Wachs geschmolzen ist und der Docht zündet. Auf die Seite oder Oberseite gerichtet, erhitzt das Feuerzeug eine kleine Wachsfläche, weicht den roten Überzug auf und kann eine kleine Mulde oder ein Leck erzeugen.</p>
-    <h3>Finger & Kerzenfuß</h3><ul><li>Drücken verformt warmes Wachs, Ziehen ritzt bis zu einem Loch. Kaltes Wachs bleibt nahezu fest.</li><li>Mit „Fuß“ den unteren Kerzenbereich greifen und radial verschieben. Nach außen schieben lässt die Kerze zur Kranzmitte kippen.</li></ul>
-    <h3>Temperaturen & Material</h3><p>Der Kern besteht aus körnig wirkendem, weißem Wachs. Eine zufällig in der Dicke variierende, fein strukturierte rote Wachskruste überzieht ihn. Der Docht ist eine helle, gedrehte Schnur und verkohlt erst durch Hitze.</p><p>Wachs schmilzt im Modell zwischen <strong>48 und 62 °C</strong>. Ab etwa <strong>260 °C</strong> werden Verdampfen und Zersetzen mit Verdampfungskälte und zusätzlichem Massenverlust berücksichtigt. Das ist der physikalisch relevante Prozess; Kerzenwachs sublimiert nicht wie trockeneisartig ein Reinstoff.</p>
-    <h3>Wind & Abbrand</h3><p>Jede Kerze besitzt ein zylindrisches Finite-Differenzen-Gitter für Wärmeleitung, latente Schmelzwärme, Konvektion und Strahlung. Flammentemperatur, Docht, Kapillar-Nachschub und Abbrand koppeln daran. Der Wind-Slider setzt die Grundstärke; eine weich nachgeführte Zufallsbö ändert Stärke und Richtung. Wind kühlt, neigt die Flamme und kann sie bei Böen löschen.</p><p>Die Tempo-Taste schaltet zwischen 1×, 10× und 50× um. Feste Zeitschritte halten den Zeitraffer stabil. Dies ist eine echtzeitfähige Näherung, keine normierte Brandprüfung. Tastatur: F = Finger, L = Feuerzeug, B = Fuß, Leertaste = Tempo. Three.js wird von jsDelivr geladen.</p>
+    <h3>Feuerzeug & Finger</h3><p>Dochte lassen sich einzeln zünden. Feuerzeug und Finger bearbeiten weiße Kern und roten Mantel lokal und bei unterschiedlichen Temperaturen. Tiefes Ritzen entfernt auch innere tragende Substanz.</p>
+    <h3>Roter Mantel</h3><p>Der rote Mantel ist ein eigenes, leicht transmissives Material mit Schmelzbereich <strong>76–94 °C</strong> und Zersetzung ab etwa <strong>340 °C</strong>. Er bildet anfangs eine fast geschlossene Kappe bis zum Docht. Der weiße Kern schmilzt bereits bei <strong>48–62 °C</strong> und sinkt tiefer. Der Mantel bleibt als nach innen gewölbte Schale stehen, solange seine Nähe zur Flamme und seine Temperatur das erlaubt. Transmission und ein rotes inneres Licht lassen ihn warm durchscheinen.</p>
+    <h3>Tragstruktur & Aufsetzen</h3><p>Die untere Gitterstruktur berechnet aus Position und Menge des Restwachses eine Tragefähigkeit. Fehlendes Material und asymmetrische Reste erzeugen ein lastabhängiges Biegemoment; ein aufgesetzter Körper erhöht die Last.</p><p>Mit <strong>Aufsetzen</strong> oben auf eine freie Kerze klicken. Heißes Wachs ab etwa 50–88 °C bildet eine wachsende Haftbindung. Kühlt sie unter die Haftschwelle oder kippt die tragende Kerze zu stark, löst sich der Aufsatz, fällt seitlich um und bleibt liegen.</p>
+    <h3>Liegen & Feuerüberschlag</h3><p>Auch liegende Kerzen lassen sich am sichtbaren Docht anzünden. Tropfen folgen der weltweit nach unten wirkenden Schwerkraft. Brennt eine Flamme nahe genug an einen fremden oberen oder freigelegten mittleren Docht, heizt sie diesen auf und kann die Kerze zünden. Ein freigelegter Mitteldocht kann zwei Brandfronten mit wachsendem Schmelzspalt erzeugen.</p>
+    <h3>Referenzmaßstab & Durchmesser</h3><p>Der Abbrand ist auf reale Stunden statt auf den früheren Demo-Zeitraffer kalibriert. Die Kurve lautet vereinfacht <strong>2,2 cm/h × (22 mm / Durchmesser)^1,5</strong>. Bei 205 mm Höhe ergibt das etwa 9 h bei 22 mm, 25 h bei 42 mm und 55 h bei 72 mm. Wachs, Docht, Zugluft und Abbrandform verändern den echten Wert.</p><p>Quellen: <a href="https://doi.org/10.1177/1042391505053163" target="_blank" rel="noopener">NIST, Hamins et al.</a> – 21 mm, 0,105 g/min und etwa 0,35 mm/min; <a href="https://www.llior.com/blogs/journal/taper-candles" target="_blank" rel="noopener">LLIOR-Herstellerwerte</a> – 22 mm × 27 cm, 6–8 h; <a href="https://churchsupplies.com/blogs/church-candles/altar-candle-burn-times" target="_blank" rel="noopener">ChurchSupplies-Tabelle</a> – durchmesserabhängige Stunden pro Zoll; <a href="https://www.ral-c.com/de/pruefbestimmungen-auszug-ral-gz-041-1/" target="_blank" rel="noopener">RAL-GZ 041/1</a> – Prüfbedingungen und Abbrandverhalten.</p>
+    <h3>Fuß, Wind & Tempo</h3><p>Mit „Fuß“ den unteren Bereich einer ursprünglichen Kerze radial verschieben. Der Wind-Slider setzt die Grundstärke; weiche Zufallsböen ändern Stärke und Richtung. Die Tempo-Taste schaltet zwischen 1×, 10×, 50×, 100× und 250× mit festen Zeitschritten um.</p><p>Tastatur: F = Finger, L = Feuerzeug, B = Fuß, S = Aufsetzen, Leertaste = Tempo. Dies ist eine echtzeitfähige Näherung, keine normierte Brandprüfung. Three.js wird von jsDelivr geladen.</p>
     <button class="secondary" id="closeHelp">Verstanden</button>
   </dialog>
   <noscript>Diese Simulation benötigt JavaScript und WebGL.</noscript>
@@ -68,7 +73,7 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    const AMBIENT=22,SOLIDUS=48,LIQUIDUS=62,IGNITION_TEMPERATURE=300,WAX_VAPOR_TEMPERATURE=260;
+    const AMBIENT=22,SOLIDUS=48,LIQUIDUS=62,COATING_SOLIDUS=76,COATING_LIQUIDUS=94,IGNITION_TEMPERATURE=300,WAX_VAPOR_TEMPERATURE=260,COATING_VAPOR_TEMPERATURE=340;
     const RADIAL=5,LAYERS=14,SECTORS=16,CANDLE_RADIUS=.36,CANDLE_HEIGHT=2.05,FIXED_DT=1/60,TAU=Math.PI*2;
     const clamp=(value,minimum,maximum)=>Math.max(minimum,Math.min(maximum,value));
     const lerp=(a,b,amount)=>a+(b-a)*amount;
@@ -80,22 +85,28 @@
         this.index=index;this.random=mulberry32(9187+index*977);this.cellCount=RADIAL*LAYERS*SECTORS;
         this.temperature=new Float32Array(this.cellCount);this.nextTemperature=new Float32Array(this.cellCount);
         this.melt=new Float32Array(this.cellCount);this.nextMelt=new Float32Array(this.cellCount);
-        this.stress=new Float32Array(this.cellCount);this.damage=new Float32Array(this.cellCount);this.coating=new Float32Array(this.cellCount);
-        this.leaks=[];this.drips=[];this.events=[];this.reset();
+        this.stress=new Float32Array(this.cellCount);this.damage=new Float32Array(this.cellCount);
+        this.coatingDamage=new Float32Array(this.cellCount);this.coating=new Float32Array(this.cellCount);
+        this.diameterMm=42;this.burnRateOverride=0;this.leaks=[];this.drips=[];this.events=[];this.reset();
       }
       reset(){
-        this.temperature.fill(AMBIENT);this.nextTemperature.fill(AMBIENT);this.melt.fill(0);this.nextMelt.fill(0);this.stress.fill(0);this.damage.fill(0);
-        this.initialCoating=0;
+        this.temperature.fill(AMBIENT);this.nextTemperature.fill(AMBIENT);this.melt.fill(0);this.nextMelt.fill(0);
+        this.stress.fill(0);this.damage.fill(0);this.coatingDamage.fill(0);this.initialCoating=0;
         for(let layer=0;layer<LAYERS;layer++)for(let sector=0;sector<SECTORS;sector++){
           const thickness=CANDLE_RADIUS*(.035+.009*Math.sin(sector*1.7+layer*.63+this.index)+this.random()*.012);
           for(let radial=0;radial<RADIAL;radial++)this.coating[gridIndex(layer,radial,sector)]=thickness;
           this.initialCoating+=thickness/(SECTORS*LAYERS);
         }
-        this.height=CANDLE_HEIGHT;this.wickTemperature=AMBIENT;this.topTemperature=AMBIENT;this.topMelt=0;this.topVapor=0;this.flameTemperature=AMBIENT;
+        this.height=CANDLE_HEIGHT;this.shellHeight=CANDLE_HEIGHT;this.shellInnerRadius=.025;this.shellCurl=.025;this.shellTemperature=AMBIENT;this.shellVapor=0;
+        this.wickTemperature=AMBIENT;this.topTemperature=AMBIENT;this.topMelt=0;this.topVapor=0;this.flameTemperature=AMBIENT;
         this.poolRadius=0;this.poolDepth=0;this.lit=false;this.flame=0;this.ignitionTimer=0;this.dryTimer=0;this.windTimer=0;this.rimAccumulator=0;
-        this.rimHealth=1;this.collapse=0;this.wickChar=0;this.burned=0;this.vaporLoss=0;this.puddle=0;this.time=0;this.leaks.length=0;this.drips.length=0;this.events.length=0;
+        this.rimHealth=1;this.collapse=0;this.wickChar=0;this.burned=0;this.vaporLoss=0;this.puddle=0;this.time=0;this.burnRateOverride=0;
+        this.supportIntegrity=1;this.supportBias=0;this.bucklingAngle=0;this.bucklingVelocity=0;this.bucklingDirection=this.random()*TAU;this.externalLoad=0;
+        this.midWickExposure=0;this.midWickZ=this.height*.5;this.midWickTemperature=AMBIENT;this.midWickTimer=0;this.midWickLit=false;this.dualBurn=false;this.dualFlame=0;this.dualCenter=this.height*.5;this.dualSpread=0;this.lowerFront=0;this.upperFront=this.height;this.dualDripAccumulator=0;
+        this.leaks.length=0;this.drips.length=0;this.events.length=0;
       }
       getTopLayer(){return clamp(Math.ceil(this.height/CANDLE_HEIGHT*(LAYERS-1)),0,LAYERS-1);}
+      getShellLayer(){return clamp(Math.ceil(this.shellHeight/CANDLE_HEIGHT*(LAYERS-1)),0,LAYERS-1);}
       surface(field,angle,zNorm){
         const z=clamp(zNorm,0,1)*(LAYERS-1),layer0=Math.floor(z),layer1=Math.min(LAYERS-1,layer0+1),layerMix=z-layer0;
         const wrapped=((angle%TAU)+TAU)%TAU,sectorPosition=wrapped/TAU*SECTORS,sector0=Math.floor(sectorPosition)%SECTORS,sector1=(sector0+1)%SECTORS,sectorMix=sectorPosition-Math.floor(sectorPosition),radial=RADIAL-1;
@@ -112,21 +123,24 @@
         this.topTemperature=temperature/totalWeight;this.topMelt=melt/totalWeight;this.topVapor=vapor/totalWeight;
       }
       applyFinger(angle,zNorm,pressure,scratch){
-        const z=clamp(zNorm,0,1),temperature=this.surface(this.temperature,angle,z),softness=smoothstep(35,LIQUIDUS,temperature);
-        if(softness<.015||z*CANDLE_HEIGHT>this.height+.03)return{softness,hole:false};
+        const z=clamp(zNorm,0,1),temperature=this.surface(this.temperature,angle,z),softness=smoothstep(35,LIQUIDUS,temperature),coatingSoftness=smoothstep(COATING_SOLIDUS,COATING_LIQUIDUS,temperature);
+        if((softness<.015&&coatingSoftness<.015)||z*CANDLE_HEIGHT>Math.max(this.height,this.shellHeight)+.03)return{softness,coatingSoftness,hole:false,coatingHole:false};
         const centerLayer=z*(LAYERS-1),centerSector=((angle%TAU)+TAU)%TAU/TAU*SECTORS;
         for(let layer=Math.max(0,Math.floor(centerLayer)-2);layer<=Math.min(LAYERS-1,Math.floor(centerLayer)+2);layer++)for(let offset=-2;offset<=2;offset++){
           const sector=(Math.floor(centerSector)+offset+SECTORS)%SECTORS;let sectorDistance=Math.abs(offset+Math.floor(centerSector)-centerSector);sectorDistance=Math.min(sectorDistance,SECTORS-sectorDistance);
           const layerDistance=layer-centerLayer,gaussian=Math.exp(-(sectorDistance*sectorDistance*.7+layerDistance*layerDistance*.55));
-          for(let radial=RADIAL-2;radial<RADIAL;radial++){
-            const index=gridIndex(layer,radial,sector),depthWeight=radial===RADIAL-1?1:.42;
+          for(let radial=0;radial<RADIAL;radial++){
+            if(!scratch&&radial<RADIAL-2)continue;
+            const index=gridIndex(layer,radial,sector),depthWeight=scratch ? .25+.75*radial/(RADIAL-1) : (radial===RADIAL-1 ? 1 : .35);
             this.stress[index]=clamp(this.stress[index]+pressure*softness*gaussian*depthWeight,0,1);
             if(scratch)this.damage[index]=clamp(this.damage[index]+pressure*softness*gaussian*depthWeight*1.55,0,1);
-            this.coating[index]=Math.max(0,this.coating[index]-pressure*softness*gaussian*depthWeight*(scratch ? .009 : .002));
+            this.coatingDamage[index]=clamp(this.coatingDamage[index]+pressure*coatingSoftness*gaussian*depthWeight*(scratch?1.3:.35),0,1);
+            this.coating[index]=Math.max(0,this.coating[index]-pressure*coatingSoftness*gaussian*depthWeight*(scratch ? .009 : .001));
           }
         }
-        const damage=this.surface(this.damage,angle,z),hole=scratch&&damage>.58&&softness>.5&&temperature>SOLIDUS;
-        if(hole)this.addLeak(angle,z,damage);return{softness,hole};
+        const damage=this.surface(this.damage,angle,z),coatingDamage=this.surface(this.coatingDamage,angle,z);
+        const hole=scratch&&damage>.58&&softness>.5&&temperature>SOLIDUS,coatingHole=coatingDamage>.55&&coatingSoftness>.4;
+        if(hole)this.addLeak(angle,z,damage);return{softness,coatingSoftness,hole,coatingHole};
       }
       addLeak(angle,zNorm,strength){
         const existing=this.leaks.find(leak=>Math.abs(leak.z-zNorm)<.035&&Math.abs(Math.atan2(Math.sin(leak.angle-angle),Math.cos(leak.angle-angle)))<.16);
@@ -134,12 +148,73 @@
         if(this.leaks.length<12)this.leaks.push({angle,z:zNorm,strength:clamp(strength,.2,1),accumulator:0});
       }
       spawnDrip(angle,y,strength=1){
-        if(this.drips.length>=64||this.height<=.02)return;
-        this.drips.push({angle,y:clamp(y,.03,this.height),speed:.07+this.random()*.13,scale:(.55+this.random()*.75)*strength,life:5+this.random()*5,volume:.45+this.random()*.75});
+        if(this.drips.length>=64||this.height<=.02)return;const speed=.07+this.random()*.13,radius=CANDLE_RADIUS+.018;
+        this.drips.push({angle,y:clamp(y,.03,this.height),x:Math.cos(angle)*radius,z:Math.sin(angle)*radius,vx:Math.cos(angle)*.015,vy:-speed,vz:Math.sin(angle)*.015,speed,scale:(.55+this.random()*.75)*strength,life:5+this.random()*5,volume:.45+this.random()*.75,dead:false});
       }
-      step(dt,lighter,environment){
-        this.time+=dt;const topLayer=this.getTopLayer(),heightNorm=this.height/CANDLE_HEIGHT,oldTemperature=this.temperature,nextTemperature=this.nextTemperature;
-        const windSpeed=environment?environment.windSpeed:0;
+      collectDrip(drip){if(drip.dead)return;drip.dead=true;this.puddle=Math.min(1,this.puddle+drip.volume*.075);this.puddleX=drip.x;this.puddleY=drip.y;this.puddleZ=drip.z;}
+      updateShell(dt,lighter,environment){
+        const windSpeed=environment?environment.windSpeed:0,flameY=this.height+.16,verticalDistance=Math.max(0,this.shellHeight-flameY);
+        const proximity=Math.exp(-verticalDistance*7-this.shellInnerRadius*3.5);let heat=0;
+        if(this.lit)heat+=32*this.flame*(this.flameTemperature/1400)*proximity;
+        if(lighter&&lighter.wick)heat+=55*proximity/(1+windSpeed*.1);
+        if(lighter&&!lighter.wick){const distance=Math.abs(lighter.z*CANDLE_HEIGHT-this.shellHeight);heat+=35*Math.exp(-distance*8);}
+        const kelvin=this.shellTemperature+273.15,ambientKelvin=AMBIENT+273.15;
+        this.shellTemperature+=dt*(heat-(this.shellTemperature-AMBIENT)*(.16+windSpeed*.025)-.00000000008*(kelvin**4-ambientKelvin**4));this.shellTemperature=clamp(this.shellTemperature,AMBIENT,600);
+        const shellMelt=smoothstep(COATING_SOLIDUS,COATING_LIQUIDUS,this.shellTemperature);this.shellVapor=smoothstep(280,COATING_VAPOR_TEMPERATURE,this.shellTemperature);
+        if(shellMelt>0){
+          this.shellInnerRadius+=dt*this.rateScale()*shellMelt*(.004+.012*this.flame)*(.35+.65*proximity);
+          const consumption=dt*this.rateScale()*shellMelt*(.00008+.00065*this.shellVapor)*(.25+.75*proximity);
+          this.shellHeight=Math.max(this.height,this.shellHeight-consumption);
+        }
+        this.shellInnerRadius=clamp(Math.max(this.shellInnerRadius,this.poolRadius*.72),.02,CANDLE_RADIUS*.84);
+        const overhang=Math.max(0,this.shellHeight-this.height);this.shellCurl=clamp(.025+overhang*.75+shellMelt*.02,.02,.16);
+      }
+      updateMidWick(dt,lighter,externalFlame){
+        const topLayer=this.getTopLayer();let bestDamage=0,bestLayer=-1;
+        for(let layer=1;layer<topLayer;layer++)for(let sector=0;sector<SECTORS;sector++){const damage=this.damage[gridIndex(layer,0,sector)];if(damage>bestDamage){bestDamage=damage;bestLayer=layer;}}
+        if(bestLayer>0){this.midWickExposure=smoothstep(.45,.8,bestDamage);this.midWickZ=bestLayer/(LAYERS-1)*CANDLE_HEIGHT;}else this.midWickExposure=Math.max(0,this.midWickExposure-dt*.5);
+        let heat=0;const exposure=this.midWickExposure;
+        if(exposure>.05){
+          if(lighter&&lighter.mid&&Math.abs(lighter.z*CANDLE_HEIGHT-this.midWickZ)<.22)heat+=260;
+          else if(lighter&&!lighter.wick&&Math.abs(lighter.z*CANDLE_HEIGHT-this.midWickZ)<.2)heat+=180*Math.exp(-Math.abs(lighter.z*CANDLE_HEIGHT-this.midWickZ)*12);
+          if(this.lit)heat+=120*this.flame*Math.exp(-Math.abs(this.height+.12-this.midWickZ)*4)*exposure;
+          if(externalFlame>.01)heat+=180*externalFlame*exposure;
+        }
+        this.midWickTemperature+=dt*(heat-(this.midWickTemperature-AMBIENT)*.15);this.midWickTemperature=clamp(this.midWickTemperature,AMBIENT,1300);
+        if(exposure>.35&&this.midWickTemperature>=IGNITION_TEMPERATURE){this.midWickTimer+=dt;if(this.midWickTimer>.35&&!this.midWickLit){this.midWickLit=true;this.dualBurn=true;this.dualCenter=this.midWickZ;this.dualSpread=.015;this.dualFlame=.05;this.lowerFront=this.dualCenter-this.dualSpread;this.upperFront=this.dualCenter+this.dualSpread;this.events.push('mid-ignited');}}
+        else if(!this.midWickLit)this.midWickTimer=Math.max(0,this.midWickTimer-dt);
+        if(this.dualBurn){
+          this.dualFlame+=(1-this.dualFlame)*dt*1.5;const maximumSpread=Math.max(0,Math.min(this.dualCenter,this.height-this.dualCenter));this.dualSpread=Math.min(maximumSpread,this.dualSpread+dt*this.rateScale()*.0018*this.dualFlame);
+          this.lowerFront=Math.max(0,this.dualCenter-this.dualSpread);this.upperFront=Math.min(this.height,this.dualCenter+this.dualSpread);
+          for(let layer=0;layer<=topLayer;layer++){
+            const z=layer/(LAYERS-1)*CANDLE_HEIGHT,distance=Math.min(Math.abs(z-this.lowerFront),Math.abs(z-this.upperFront));if(distance>=.08)continue;const strength=1-distance/.08;
+            for(let radial=0;radial<RADIAL;radial++)for(let sector=0;sector<SECTORS;sector++){const index=gridIndex(layer,radial,sector);this.stress[index]=clamp(this.stress[index]+dt*this.rateScale()*.08*strength,0,1);this.damage[index]=clamp(this.damage[index]+dt*this.rateScale()*.025*strength,0,1);if(radial===RADIAL-1)this.coating[index]=Math.max(0,this.coating[index]-dt*this.rateScale()*.00008*strength);}
+          }
+          this.dualDripAccumulator+=dt*this.rateScale()*this.dualFlame*.8;while(this.dualDripAccumulator>=1){this.spawnDrip(this.random()*TAU,this.random()<.5?this.lowerFront:this.upperFront,.8);this.dualDripAccumulator-=1;}
+          if(this.lowerFront<=.001||this.upperFront>=this.height-.001){this.dualBurn=false;this.midWickLit=false;this.events.push('extinguished');}
+        }else this.dualFlame=Math.max(0,this.dualFlame-dt*2);
+      }
+      updateStructure(dt){
+        const supportLayers=Math.max(1,Math.floor(.34/CANDLE_HEIGHT*(LAYERS-1)));let total=0,supportX=0,supportZ=0;
+        for(let sector=0;sector<SECTORS;sector++){
+          let sectorStrength=0,count=0;
+          for(let layer=0;layer<=supportLayers;layer++)for(let radial=0;radial<RADIAL;radial++){
+            const index=gridIndex(layer,radial,sector),coatingShare=radial >= RADIAL-2 ? .15 : 0;
+            const integrity=clamp(1-this.damage[index]*1.35-this.stress[index]*.22-this.coatingDamage[index]*coatingShare,0,1);
+            sectorStrength+=integrity;count++;
+          }
+          const average=sectorStrength/count,angle=sector/SECTORS*TAU;total+=average;supportX+=average*Math.cos(angle);supportZ+=average*Math.sin(angle);
+        }
+        this.supportIntegrity=total/SECTORS;this.supportBias=Math.hypot(supportX,supportZ)/Math.max(.0001,total);
+        if(this.supportIntegrity<.82&&this.supportBias>.08)this.bucklingDirection=Math.atan2(-supportZ,-supportX);
+        else if(this.supportIntegrity<.5&&this.bucklingAngle<.02)this.bucklingDirection=this.random()*TAU;
+        const weakness=clamp((.82-this.supportIntegrity)/.82,0,1),load=clamp(this.height/CANDLE_HEIGHT,0,1)*(.65+.35*this.shellHeight/CANDLE_HEIGHT)+this.externalLoad;
+        const target=clamp(weakness*load*(.55+this.supportBias*.9)*1.45,0,1.35);
+        this.bucklingVelocity+=(target-this.bucklingAngle)*dt*(1.2+weakness*3.5);this.bucklingVelocity*=Math.exp(-dt*(1.4+this.supportIntegrity*2));
+        this.bucklingAngle=clamp(this.bucklingAngle+this.bucklingVelocity*dt,0,1.35);if(this.bucklingAngle>=1.35)this.bucklingVelocity=0;
+      }
+      step(dt,lighter,environment,gravity={x:0,y:-1,z:0},externalFlame=0){
+        this.time+=dt;const topLayer=this.getTopLayer(),heightNorm=this.height/CANDLE_HEIGHT,oldTemperature=this.temperature,nextTemperature=this.nextTemperature,windSpeed=environment?environment.windSpeed:0;
         for(let layer=0;layer<LAYERS;layer++)for(let radial=0;radial<RADIAL;radial++)for(let sector=0;sector<SECTORS;sector++){
           const index=gridIndex(layer,radial,sector);
           if(layer>topLayer){nextTemperature[index]=AMBIENT;this.nextMelt[index]=0;continue;}
@@ -151,31 +226,36 @@
           const radialNorm=radial/(RADIAL-1),zNorm=layer/(LAYERS-1),belowTop=Math.max(0,heightNorm-zNorm);
           if(this.lit&&this.flame>.001&&belowTop<.28)heat+=48*this.flame*Math.exp(-radialNorm*radialNorm*5.5)*Math.exp(-belowTop*20)/(1+windSpeed*.08);
           if(lighter&&lighter.wick&&belowTop<.3)heat+=42*Math.exp(-radialNorm*radialNorm*4.5)*Math.exp(-belowTop*18)/(1+windSpeed*.12);
+          if(externalFlame>.01&&belowTop<.3)heat+=55*externalFlame*Math.exp(-radialNorm*radialNorm*4.5)*Math.exp(-belowTop*18);
           let localLighter=0;
           if(lighter&&!lighter.wick){
             const angle=sector/SECTORS*TAU,angleDistance=Math.atan2(Math.sin(angle-lighter.angle),Math.cos(angle-lighter.angle)),zDistance=zNorm-lighter.z;
             localLighter=Math.exp(-(angleDistance*angleDistance/.055+zDistance*zDistance/.0018))*(.3+.7*radialNorm);heat+=140*localLighter;
           }
-          if(radial===RADIAL-1||layer===topLayer){
-            const kelvin=temperature+273.15,ambientKelvin=AMBIENT+273.15;
-            heat-=(.012+windSpeed*.006)*(temperature-AMBIENT)+.00000000008*(kelvin**4-ambientKelvin**4);
-          }
+          if(radial===RADIAL-1||layer===topLayer){const kelvin=temperature+273.15,ambientKelvin=AMBIENT+273.15;heat-=(.012+windSpeed*.006)*(temperature-AMBIENT)+.00000000008*(kelvin**4-ambientKelvin**4);}
           if(temperature>WAX_VAPOR_TEMPERATURE)heat-=(temperature-WAX_VAPOR_TEMPERATURE)*1.4;
-          const latentCapacity=1+3.2*Math.exp(-Math.pow((temperature-55)/6,2)),updated=clamp(temperature+dt*heat/latentCapacity,-20,450);
+          const coatingCapacity=radial===RADIAL-1?2.4*Math.exp(-Math.pow((temperature-85)/9,2)):0;
+          const latentCapacity=1+3.2*Math.exp(-Math.pow((temperature-55)/6,2))+coatingCapacity,updated=clamp(temperature+dt*heat/latentCapacity,-20,450);
           nextTemperature[index]=updated;this.nextMelt[index]=smoothstep(SOLIDUS,LIQUIDUS,updated);
+          if(localLighter>.12){
+            if(oldMelt>.35){this.stress[index]=clamp(this.stress[index]+dt*localLighter*oldMelt*.2,0,1);this.damage[index]=clamp(this.damage[index]+dt*localLighter*Math.max(0,oldMelt-.55)*.22*(.25+.75*radialNorm),0,1);}
+            const coatingMelt=smoothstep(COATING_SOLIDUS,COATING_LIQUIDUS,temperature);
+            if(radial>=RADIAL-2&&coatingMelt>.2)this.coatingDamage[index]=clamp(this.coatingDamage[index]+dt*localLighter*coatingMelt*.18,0,1);
+          }
           if(radial===RADIAL-1){
-            const coatingLoss=dt*(oldMelt*.00008+smoothstep(180,WAX_VAPOR_TEMPERATURE,temperature)*.00025+this.damage[index]*oldMelt*.0002+localLighter*oldMelt*.00035);
+            const coatingMelt=smoothstep(COATING_SOLIDUS,COATING_LIQUIDUS,temperature),coatingVapor=smoothstep(280,COATING_VAPOR_TEMPERATURE,temperature);
+            const coatingLoss=dt*(this.rateScale()*(coatingMelt*.00006+coatingVapor*.0002+this.coatingDamage[index]*coatingMelt*.00015)+localLighter*coatingMelt*.00025);
             this.coating[index]=Math.max(0,this.coating[index]-coatingLoss);
-            if(localLighter>.12&&oldMelt>.35){this.stress[index]=clamp(this.stress[index]+dt*localLighter*oldMelt*.2,0,1);this.damage[index]=clamp(this.damage[index]+dt*localLighter*Math.max(0,oldMelt-.55)*.22,0,1);}
           }
         }
         this.temperature=nextTemperature;this.nextTemperature=oldTemperature;const oldMelt=this.melt;this.melt=this.nextMelt;this.nextMelt=oldMelt;
+        if(!this.lit&&externalFlame>.01)this.wickTemperature+=dt*(850-this.wickTemperature)*externalFlame*1.5;
         if(lighter&&lighter.wick&&!this.lit)this.wickTemperature+=dt*260*(1-this.wickTemperature/780)/(1+windSpeed*.12);
         else if(this.lit){const target=850+350*this.flame;this.wickTemperature+=dt*(target-this.wickTemperature)*1.4;}
-        else this.wickTemperature+=dt*(AMBIENT-this.wickTemperature)*(.11+windSpeed*.015);
+        else if(externalFlame<=.01)this.wickTemperature+=dt*(AMBIENT-this.wickTemperature)*(.11+windSpeed*.015);
         this.wickTemperature=clamp(this.wickTemperature,AMBIENT,1300);this.sampleTop();
         if(lighter&&!lighter.wick){const damage=this.surface(this.damage,lighter.angle,lighter.z),temperature=this.surface(this.temperature,lighter.angle,lighter.z);if(damage>.58&&temperature>SOLIDUS)this.addLeak(lighter.angle,lighter.z,damage);}
-        if(!this.lit&&lighter&&lighter.wick&&this.wickTemperature>=IGNITION_TEMPERATURE&&this.topMelt>=.08){this.ignitionTimer+=dt;if(this.ignitionTimer>=.35){this.lit=true;this.flame=.04;this.events.push('ignited');}}
+        const ignitionSource=(lighter&&lighter.wick)||externalFlame>.08;if(!this.lit&&ignitionSource&&this.wickTemperature>=IGNITION_TEMPERATURE&&this.topMelt>=.08){this.ignitionTimer+=dt;if(this.ignitionTimer>=.35){this.lit=true;this.flame=.04;this.events.push(externalFlame>.08&&!(lighter&&lighter.wick)?'spread-ignited':'ignited');}}
         else if(!this.lit)this.ignitionTimer=Math.max(0,this.ignitionTimer-dt*.8);
         if(this.lit){
           const fuel=clamp(this.topMelt*1.5+this.poolRadius/CANDLE_RADIUS*.35,0,1),windLoss=clamp(windSpeed*.055,0,.55);
@@ -183,29 +263,38 @@
           this.dryTimer=fuel<.035?this.dryTimer+dt:0;this.windTimer=windSpeed>6.8?this.windTimer+dt:Math.max(0,this.windTimer-dt*2);
           if(this.dryTimer>3||this.windTimer>1.2||this.height<=.045){this.lit=false;this.events.push('extinguished');}
         }else this.flame=Math.max(0,this.flame-dt*2.2);
-        this.flame=clamp(this.flame,0,1);
-        const flameTarget=this.lit?AMBIENT+(1420-AMBIENT)*this.flame-windSpeed*28-this.wickChar*90:AMBIENT;
+        this.flame=clamp(this.flame,0,1);const flameTarget=this.lit?AMBIENT+(1420-AMBIENT)*this.flame-windSpeed*28-this.wickChar*90:AMBIENT;
         this.flameTemperature+=dt*(flameTarget-this.flameTemperature)*(this.lit?2.2:.35);
-        const progress=1-this.height/CANDLE_HEIGHT,heatFactor=clamp((this.topTemperature-SOLIDUS)/55,0,1);
-        const targetPool=this.lit||this.topTemperature>LIQUIDUS?CANDLE_RADIUS*heatFactor*(.68+.18*progress):0;
+        const progress=1-this.height/CANDLE_HEIGHT,heatFactor=clamp((this.topTemperature-SOLIDUS)/55,0,1),targetPool=this.lit||this.topTemperature>LIQUIDUS?CANDLE_RADIUS*heatFactor*(.68+.18*progress):0;
         this.poolRadius+=(targetPool-this.poolRadius)*dt*(targetPool > this.poolRadius ? .32 : .08);this.poolRadius=clamp(this.poolRadius,0,CANDLE_RADIUS*.9);
         this.poolDepth=(.065*this.topMelt+.11*this.flame)*clamp(this.height*1.4,.15,1);
-        if(this.lit&&this.wallMillimeters<4.5&&this.topTemperature>LIQUIDUS)this.rimHealth=Math.max(0,this.rimHealth-dt*.012*this.flame);
-        if(this.rimHealth<=0)this.collapse=Math.min(1,this.collapse+dt*.08);
+        if(this.lit&&this.wallMillimeters<4.5&&this.topTemperature>LIQUIDUS)this.rimHealth=Math.max(0,this.rimHealth-dt*this.rateScale()*.012*this.flame);
+        if(this.rimHealth<=0)this.collapse=Math.min(1,this.collapse+dt*this.rateScale()*.08);
         if(this.lit&&this.flame>.02&&this.height>0){
-          const rate=.0026*this.flame*(.7+.3*this.topMelt)*(1+this.collapse*.65+this.topVapor*.8+windSpeed*.018),consumed=Math.min(this.height,rate*dt);
-          this.height-=consumed;this.burned+=consumed;this.vaporLoss+=consumed*this.topVapor;this.wickChar=Math.min(1,this.wickChar+dt*.0012*this.flame);
+          const rate=this.burnRateUnitsPerSecond()*this.flame*(.7+.3*this.topMelt)*(1+this.collapse*.65+this.topVapor*.8+windSpeed*.018),consumed=Math.min(this.height,rate*dt);
+          this.height-=consumed;this.burned+=consumed;this.vaporLoss+=consumed*this.topVapor;this.wickChar=Math.min(1,this.wickChar+dt*this.rateScale()*.0012*this.flame);
         }
+        this.updateShell(dt,lighter,environment);this.updateMidWick(dt,lighter,externalFlame);
         for(const leak of this.leaks){
           if(leak.z>this.height/CANDLE_HEIGHT)continue;const temperature=this.surface(this.temperature,leak.angle,leak.z),melt=smoothstep(SOLIDUS,LIQUIDUS,temperature),flow=leak.strength*melt*clamp((temperature-SOLIDUS)/25,0,1);
           leak.accumulator+=dt*flow*3;while(leak.accumulator>=1){this.spawnDrip(leak.angle,leak.z*CANDLE_HEIGHT,leak.strength);leak.accumulator-=1;}
         }
         if(this.lit&&this.poolRadius>CANDLE_RADIUS*.78){this.rimAccumulator+=dt*this.flame*(this.poolRadius/CANDLE_RADIUS-.78)*1.8;while(this.rimAccumulator>=1){this.spawnDrip(this.random()*TAU,this.height-.025,.75);this.rimAccumulator-=1;}}else this.rimAccumulator=0;
-        for(let index=this.drips.length-1;index>=0;index--){const drip=this.drips[index];drip.life-=dt;drip.y-=drip.speed*dt;if(drip.y<=.025||drip.life<=0){if(drip.y<=.025)this.puddle=Math.min(1,this.puddle+drip.volume*.075);this.drips.splice(index,1);}}
+        for(let index=this.drips.length-1;index>=0;index--){
+          const drip=this.drips[index];drip.life-=dt;drip.vx+=gravity.x*dt*2.2;drip.vy+=gravity.y*dt*2.2;drip.vz+=gravity.z*dt*2.2;const damping=Math.exp(-dt*.35);drip.vx*=damping;drip.vy*=damping;drip.vz*=damping;drip.x+=drip.vx*dt;drip.y+=drip.vy*dt;drip.z+=drip.vz*dt;
+          const radial=Math.hypot(drip.x,drip.z);if(drip.y>0&&drip.y<this.height&&radial<CANDLE_RADIUS*.96&&radial>.001){const projection=(CANDLE_RADIUS+.018)/radial;drip.x*=projection;drip.z*=projection;}
+          if(drip.dead||drip.life<=0||drip.y<=.025||radial>CANDLE_RADIUS*2.4){if(!drip.dead&&drip.y<=.025)this.collectDrip(drip);this.drips.splice(index,1);}
+        }
+        this.updateStructure(dt);
       }
-      get wallMillimeters(){return Math.max(0,(CANDLE_RADIUS-this.poolRadius)*100);}
-      get coatingPercent(){let sum=0;const topLayer=this.getTopLayer();for(let layer=0;layer<=topLayer;layer++)for(let sector=0;sector<SECTORS;sector++)sum+=this.coating[gridIndex(layer,RADIAL-1,sector)];return clamp(sum/(SECTORS*(topLayer+1))/this.initialCoating*100,0,100);}
-      get stateLabel(){if(this.height<=.045)return'abgebrannt';if(this.lit)return'brennt';if(this.wickTemperature>80||this.topTemperature>SOLIDUS)return'Wachs schmilzt';return'bereit';}
+      burnRateUnitsPerSecond(){if(this.burnRateOverride>0)return this.burnRateOverride;const diameter=clamp(this.diameterMm||42,22,72),centimetersPerHour=2.2*Math.pow(22/diameter,1.5);return centimetersPerHour/36000;}
+      rateScale(){return this.burnRateUnitsPerSecond()/.0026;}
+      diameterScale(){return(this.diameterMm||42)/72;}
+      estimatedHours(){return CANDLE_HEIGHT/this.burnRateUnitsPerSecond()/3600;}
+      get wallMillimeters(){return Math.max(0,(CANDLE_RADIUS-this.poolRadius)*100*this.diameterScale());}
+      get overhangMillimeters(){return Math.max(0,(this.shellHeight-this.height)*100);}
+      get coatingPercent(){let sum=0;const topLayer=this.getShellLayer();for(let layer=0;layer<=topLayer;layer++)for(let sector=0;sector<SECTORS;sector++)sum+=this.coating[gridIndex(layer,RADIAL-1,sector)];return clamp(sum/(SECTORS*(topLayer+1))/this.initialCoating*100,0,100);}
+      get stateLabel(){if(this.height<=.045)return'abgebrannt';if(this.dualBurn)return'zweiseitig';if(this.lit)return'brennt';if(this.wickTemperature>80||this.topTemperature>SOLIDUS)return'Wachs schmilzt';return'bereit';}
     }
 
     const SIDE_ROWS=28,SIDE_COLS=64,TOP_RINGS=8,CANDLE_BASE_Y=.86;
@@ -290,10 +379,12 @@
       constructor(simulation,index){
         this.simulation=simulation;this.index=index;this.group=new THREE.Group();this.geometryClock=1;this.dummy=new THREE.Object3D();
         this.parentQuaternion=new THREE.Quaternion();this.desiredQuaternion=new THREE.Quaternion();this.windDirection=new THREE.Vector3();this.up=new THREE.Vector3(0,1,0);this.lighterAim=null;
+        this.stackedOn=null;this.stackedView=null;this.attached=false;this.fallen=false;this.fallAngle=0;this.fallVelocity=0;this.fallDirection=0;this.bondStrength=0;this.bondTimer=0;this.stackYaw=0;
+        this.topBendX=0;this.topBendZ=0;this.localGravity=new THREE.Vector3(0,-1,0);this.gravityQuaternion=new THREE.Quaternion();this.dripWorld=new THREE.Vector3();this.externalFlame=0;
         const coreTexture=createWaxTexture(false,100+index),coatingTexture=createWaxTexture(true,200+index),color=candleColors[index%candleColors.length];
-        this.coreMaterial=new THREE.MeshStandardMaterial({color:0xf4efe2,map:coreTexture,bumpMap:coreTexture,bumpScale:.018,roughness:.82,metalness:0,side:THREE.DoubleSide,emissive:0x000000});
-        this.sideMaterial=new THREE.MeshStandardMaterial({color,map:coatingTexture,bumpMap:coatingTexture,bumpScale:.0035,roughness:.34,metalness:.02,side:THREE.DoubleSide,emissive:0x000000});
-        this.topMaterial=this.coreMaterial.clone();this.topMaterial.roughness=.58;this.topCoatingMaterial=this.sideMaterial.clone();this.topCoatingMaterial.roughness=.3;
+        this.coreMaterial=new THREE.MeshPhysicalMaterial({color:0xf4efe2,map:coreTexture,bumpMap:coreTexture,bumpScale:.018,roughness:.72,metalness:0,side:THREE.DoubleSide,emissive:0x000000,transmission:.16,thickness:.32,ior:1.46,attenuationColor:new THREE.Color(0xffe3b0),attenuationDistance:.6});
+        this.sideMaterial=new THREE.MeshPhysicalMaterial({color,map:coatingTexture,bumpMap:coatingTexture,bumpScale:.0035,roughness:.3,metalness:.02,side:THREE.DoubleSide,emissive:0x000000,transmission:.34,thickness:.1,ior:1.47,attenuationColor:new THREE.Color(0xff1628),attenuationDistance:.22});
+        this.topMaterial=this.coreMaterial.clone();this.topMaterial.roughness=.52;this.topCoatingMaterial=this.sideMaterial.clone();this.topCoatingMaterial.roughness=.26;
         this.innerMaterial=new THREE.MeshStandardMaterial({color:0xc9bfa9,roughness:.78,side:THREE.DoubleSide});
         this.poolMaterial=new THREE.MeshPhysicalMaterial({color:0xf1d39a,roughness:.16,metalness:0,transparent:true,opacity:.82,transmission:.08,side:THREE.DoubleSide});
         this.coreSide=this.createSideGeometry();this.coatingSide=this.createSideGeometry();this.coreGeometry=this.coreSide.geometry;this.sideGeometry=this.coatingSide.geometry;
@@ -306,8 +397,10 @@
         const bottom=new THREE.Mesh(new THREE.CircleGeometry(CANDLE_RADIUS*.94,48),this.coreMaterial);bottom.rotation.x=Math.PI/2;bottom.position.y=.002;this.group.add(bottom);
         const holder=new THREE.Mesh(new THREE.CylinderGeometry(CANDLE_RADIUS*1.34,CANDLE_RADIUS*1.46,.075,40),new THREE.MeshStandardMaterial({color:0x8f6a32,roughness:.28,metalness:.78}));holder.position.y=-.042;holder.castShadow=true;holder.receiveShadow=true;this.group.add(holder);
         this.wickMaterial=new THREE.MeshStandardMaterial({color:0xeee7d5,map:wickTexture,roughness:.92});this.wick=new THREE.Mesh(new THREE.CylinderGeometry(.009,.012,1,8),this.wickMaterial);this.wick.castShadow=true;this.group.add(this.wick);
-        this.flame=createFlame();this.group.add(this.flame.group);
+        this.flame=createFlame();this.group.add(this.flame.group);this.midFlame=createFlame();this.group.add(this.midFlame.group);this.shellGlow=new THREE.PointLight(0xff1828,0,1.5,2);this.group.add(this.shellGlow);
         this.pickTarget=new THREE.Mesh(new THREE.SphereGeometry(.32,12,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));this.pickTarget.userData.candle=this;this.pickTarget.userData.wick=true;this.group.add(this.pickTarget);
+        this.midPickTarget=new THREE.Mesh(new THREE.SphereGeometry(.25,12,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));this.midPickTarget.userData.candle=this;this.midPickTarget.userData.midWick=true;this.group.add(this.midPickTarget);
+        this.dualLowerCap=new THREE.Mesh(new THREE.CircleGeometry(1,48),this.coreMaterial);this.dualLowerCap.rotation.x=-Math.PI/2;this.group.add(this.dualLowerCap);this.dualUpperCap=new THREE.Mesh(new THREE.CircleGeometry(1,48),this.coreMaterial);this.dualUpperCap.rotation.x=Math.PI/2;this.group.add(this.dualUpperCap);
         this.dripMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.032,8,6),this.coreMaterial,64);this.dripMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);this.dripMesh.frustumCulled=false;this.dripMesh.castShadow=true;this.group.add(this.dripMesh);
         this.puddle=new THREE.Mesh(new THREE.CircleGeometry(1,40),this.poolMaterial.clone());this.puddle.rotation.x=-Math.PI/2;this.puddle.position.y=.008;this.group.add(this.puddle);this.updateGeometry(0);
       }
@@ -315,8 +408,7 @@
         const vertexCount=(SIDE_ROWS+1)*(SIDE_COLS+1),positions=new Float32Array(vertexCount*3),uvs=new Float32Array(vertexCount*2),source=[];
         for(let row=0;row<=SIDE_ROWS;row++)for(let column=0;column<=SIDE_COLS;column++){const vertex=row*(SIDE_COLS+1)+column;uvs[vertex*2]=column/SIDE_COLS;uvs[vertex*2+1]=row/SIDE_ROWS;}
         for(let row=0;row<SIDE_ROWS;row++)for(let column=0;column<SIDE_COLS;column++){const a=row*(SIDE_COLS+1)+column,b=a+SIDE_COLS+1;source.push(a,b,a+1,b,b+1,a+1);}
-        const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(uvs,2));geometry.setIndex(source);
-        return{geometry,source,visible:new Uint16Array(source.length)};
+        const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(uvs,2));geometry.setIndex(source);return{geometry,source,visible:new Uint16Array(source.length)};
       }
       createTopGeometry(){
         const vertexCount=(TOP_RINGS+1)*(SIDE_COLS+1),positions=new Float32Array(vertexCount*3),uvs=new Float32Array(vertexCount*2),indices=[];
@@ -325,207 +417,232 @@
         const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(uvs,2));geometry.setIndex(indices);return geometry;
       }
       createTopCoatingGeometry(){
-        const positions=new Float32Array(2*(SIDE_COLS+1)*3),uvs=new Float32Array(2*(SIDE_COLS+1)*2),indices=[];
-        for(let ring=0;ring<2;ring++)for(let column=0;column<=SIDE_COLS;column++){const vertex=ring*(SIDE_COLS+1)+column;uvs[vertex*2]=column/SIDE_COLS;uvs[vertex*2+1]=ring;}
-        for(let column=0;column<SIDE_COLS;column++){const a=column,b=a+SIDE_COLS+1;indices.push(a,a+1,b,b,a+1,b+1);}
+        const vertexCount=(TOP_RINGS+1)*(SIDE_COLS+1),positions=new Float32Array(vertexCount*3),uvs=new Float32Array(vertexCount*2),indices=[];
+        for(let ring=0;ring<=TOP_RINGS;ring++)for(let column=0;column<=SIDE_COLS;column++){const vertex=ring*(SIDE_COLS+1)+column;uvs[vertex*2]=column/SIDE_COLS;uvs[vertex*2+1]=ring/TOP_RINGS;}
+        for(let ring=0;ring<TOP_RINGS;ring++)for(let column=0;column<SIDE_COLS;column++){const a=ring*(SIDE_COLS+1)+column,b=a+SIDE_COLS+1;indices.push(a,a+1,b,b,a+1,b+1);}
         const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(uvs,2));geometry.setIndex(indices);return geometry;
       }
       updateSideIndices(side,visibleCount){side.geometry.setIndex(new THREE.BufferAttribute(side.visible.slice(0,visibleCount),1));side.geometry.computeVertexNormals();side.geometry.computeBoundingSphere();}
       updateGeometry(time){
-        const simulation=this.simulation,corePositions=this.coreGeometry.attributes.position.array,coatingPositions=this.sideGeometry.attributes.position.array,heightNorm=simulation.height/CANDLE_HEIGHT;
+        const simulation=this.simulation,corePositions=this.coreGeometry.attributes.position.array,coatingPositions=this.sideGeometry.attributes.position.array,heightNorm=simulation.height/CANDLE_HEIGHT,shellNorm=simulation.shellHeight/CANDLE_HEIGHT;
+        const coreVisualHeight=Math.max(0,Math.min(simulation.height,simulation.shellHeight-simulation.shellCurl*.35)),bendAngle=simulation.bucklingDirection-(this.baseAngle||0),bend=simulation.bucklingAngle*.12;
+        this.topBendX=Math.cos(bendAngle)*bend;this.topBendZ=Math.sin(bendAngle)*bend;
         for(let row=0;row<=SIDE_ROWS;row++)for(let column=0;column<=SIDE_COLS;column++){
-          const v=row/SIDE_ROWS,zNorm=v*heightNorm,angle=column/SIDE_COLS*TAU,vertex=row*(SIDE_COLS+1)+column,temperature=simulation.surface(simulation.temperature,angle,zNorm),stress=simulation.surface(simulation.stress,angle,zNorm),damage=simulation.surface(simulation.damage,angle,zNorm),coating=simulation.surface(simulation.coating,angle,zNorm),softness=smoothstep(35,LIQUIDUS,temperature);
-          const irregularity=1+.007*Math.sin(angle*5+this.index)+.004*Math.sin(v*19+angle*3),expansion=1+Math.max(0,temperature-AMBIENT)*.00007;
-          const coreRadius=Math.max(.025,CANDLE_RADIUS*.94*irregularity*expansion-CANDLE_RADIUS*(stress*.16+damage*.12)*softness),outerRadius=Math.max(coreRadius+.001,coreRadius+coating*(1-damage*.65)),y=v*simulation.height-Math.pow(v,10)*simulation.collapse*.09;
-          corePositions[vertex*3]=Math.cos(angle)*coreRadius;corePositions[vertex*3+1]=y;corePositions[vertex*3+2]=Math.sin(angle)*coreRadius;
-          coatingPositions[vertex*3]=Math.cos(angle)*outerRadius;coatingPositions[vertex*3+1]=y;coatingPositions[vertex*3+2]=Math.sin(angle)*outerRadius;
+          const v=row/SIDE_ROWS,coreZ=v*heightNorm,shellZ=v*shellNorm,angle=column/SIDE_COLS*TAU,vertex=row*(SIDE_COLS+1)+column;
+          const coreTemperature=simulation.surface(simulation.temperature,angle,coreZ),shellTemperature=simulation.surface(simulation.temperature,angle,shellZ),stress=simulation.surface(simulation.stress,angle,coreZ),damage=simulation.surface(simulation.damage,angle,coreZ),coatingDamage=simulation.surface(simulation.coatingDamage,angle,shellZ),coating=simulation.surface(simulation.coating,angle,shellZ);
+          const coreSoftness=smoothstep(35,LIQUIDUS,coreTemperature),coatingSoftness=smoothstep(COATING_SOLIDUS,COATING_LIQUIDUS,shellTemperature),irregularity=1+.007*Math.sin(angle*5+this.index)+.004*Math.sin(v*19+angle*3);
+          const coreRadius=Math.max(.025,CANDLE_RADIUS*.94*irregularity*(1+Math.max(0,coreTemperature-AMBIENT)*.00007)-CANDLE_RADIUS*(stress*.16+damage*.12)*coreSoftness);
+          const shellRadius=Math.max(.025,CANDLE_RADIUS*.94*irregularity*(1+Math.max(0,shellTemperature-AMBIENT)*.00005)-CANDLE_RADIUS*coatingDamage*.08*coatingSoftness+coating*(1-coatingDamage*.65)-Math.pow(v,8)*simulation.shellCurl*.12);
+          const vertexBend=bend*v*v,bendX=Math.cos(bendAngle)*vertexBend,bendZ=Math.sin(bendAngle)*vertexBend,coreY=v*coreVisualHeight-Math.pow(v,10)*simulation.collapse*.09,shellY=v*simulation.shellHeight-Math.pow(v,10)*simulation.shellCurl*.15;
+          corePositions[vertex*3]=Math.cos(angle)*coreRadius+bendX;corePositions[vertex*3+1]=coreY;corePositions[vertex*3+2]=Math.sin(angle)*coreRadius+bendZ;
+          coatingPositions[vertex*3]=Math.cos(angle)*shellRadius+bendX;coatingPositions[vertex*3+1]=shellY;coatingPositions[vertex*3+2]=Math.sin(angle)*shellRadius+bendZ;
         }
         this.coreGeometry.attributes.position.needsUpdate=true;this.sideGeometry.attributes.position.needsUpdate=true;let coreCount=0,coatingCount=0;
         for(let row=0;row<SIDE_ROWS;row++)for(let column=0;column<SIDE_COLS;column++){
-          const angle=(column+.5)/SIDE_COLS*TAU,zNorm=(row+.5)/SIDE_ROWS*heightNorm,damage=simulation.surface(simulation.damage,angle,zNorm),temperature=simulation.surface(simulation.temperature,angle,zNorm),coating=simulation.surface(simulation.coating,angle,zNorm),sourceOffset=(row*SIDE_COLS+column)*6;
-          if(!(damage>.82&&temperature>52))for(let corner=0;corner<6;corner++)this.coreSide.visible[coreCount++]=this.coreSide.source[sourceOffset+corner];
-          if(!(coating<.0015||(damage>.42&&temperature>52)))for(let corner=0;corner<6;corner++)this.coatingSide.visible[coatingCount++]=this.coatingSide.source[sourceOffset+corner];
+          const angle=(column+.5)/SIDE_COLS*TAU,coreZ=(row+.5)/SIDE_ROWS*heightNorm,shellZ=(row+.5)/SIDE_ROWS*shellNorm,coreY=(row+.5)/SIDE_ROWS*simulation.height,shellY=(row+.5)/SIDE_ROWS*simulation.shellHeight,damage=simulation.surface(simulation.damage,angle,coreZ),coreTemperature=simulation.surface(simulation.temperature,angle,coreZ),coatingDamage=simulation.surface(simulation.coatingDamage,angle,shellZ),shellTemperature=simulation.surface(simulation.temperature,angle,shellZ),coating=simulation.surface(simulation.coating,angle,shellZ),sourceOffset=(row*SIDE_COLS+column)*6;
+          const coreGap=simulation.dualBurn&&coreY>simulation.lowerFront&&coreY<simulation.upperFront,shellGap=simulation.dualBurn&&shellY>simulation.lowerFront&&shellY<simulation.upperFront;
+          if(!coreGap&&!(damage>.82&&coreTemperature>52))for(let corner=0;corner<6;corner++)this.coreSide.visible[coreCount++]=this.coreSide.source[sourceOffset+corner];
+          if(!shellGap&&!(coating<.0015||(coatingDamage>.42&&shellTemperature>COATING_SOLIDUS)))for(let corner=0;corner<6;corner++)this.coatingSide.visible[coatingCount++]=this.coatingSide.source[sourceOffset+corner];
         }
         this.updateSideIndices(this.coreSide,coreCount);this.updateSideIndices(this.coatingSide,coatingCount);
         const topPositions=this.topGeometry.attributes.position.array;
         for(let ring=0;ring<=TOP_RINGS;ring++)for(let column=0;column<=SIDE_COLS;column++){
           const amount=ring/TOP_RINGS,angle=column/SIDE_COLS*TAU,vertex=ring*(SIDE_COLS+1)+column,coating=simulation.surface(simulation.coating,angle,heightNorm),outerRadius=Math.max(.03,CANDLE_RADIUS*.94*(1+.006*Math.sin(angle*5+this.index))-coating),innerRadius=Math.min(simulation.poolRadius*.97,outerRadius*.96),radius=lerp(Math.max(.001,innerRadius),outerRadius,amount),ripple=Math.sin(angle*4+time*2.1+amount*6)*.0035*simulation.flame*(1-amount);
-          topPositions[vertex*3]=Math.cos(angle)*radius;topPositions[vertex*3+1]=simulation.height-simulation.poolDepth*(1-amount)+ripple-simulation.collapse*.075*(1-amount);topPositions[vertex*3+2]=Math.sin(angle)*radius;
+          topPositions[vertex*3]=Math.cos(angle)*radius+this.topBendX;topPositions[vertex*3+1]=coreVisualHeight-simulation.poolDepth*(1-amount)+ripple-simulation.collapse*.075*(1-amount);topPositions[vertex*3+2]=Math.sin(angle)*radius+this.topBendZ;
         }
         this.topGeometry.attributes.position.needsUpdate=true;this.topGeometry.computeVertexNormals();this.topGeometry.computeBoundingSphere();
         const topCoatingPositions=this.topCoatingGeometry.attributes.position.array;
-        for(let ring=0;ring<2;ring++)for(let column=0;column<=SIDE_COLS;column++){
-          const amount=ring,angle=column/SIDE_COLS*TAU,vertex=ring*(SIDE_COLS+1)+column,outerRadius=CANDLE_RADIUS*(1+.006*Math.sin(angle*5+this.index)),coating=simulation.surface(simulation.coating,angle,heightNorm),poolRadius=simulation.poolRadius*.97;
-          let innerRadius=Math.max(poolRadius,outerRadius-coating);if(innerRadius>outerRadius-.001)innerRadius=outerRadius;const radius=lerp(innerRadius,outerRadius,amount),surfaceAmount=clamp((radius-poolRadius)/Math.max(.001,outerRadius-poolRadius),0,1);
-          topCoatingPositions[vertex*3]=Math.cos(angle)*radius;topCoatingPositions[vertex*3+1]=simulation.height-simulation.poolDepth*(1-surfaceAmount)+.004-simulation.collapse*.075*(1-surfaceAmount);topCoatingPositions[vertex*3+2]=Math.sin(angle)*radius;
+        for(let ring=0;ring<=TOP_RINGS;ring++)for(let column=0;column<=SIDE_COLS;column++){
+          const amount=ring/TOP_RINGS,angle=column/SIDE_COLS*TAU,vertex=ring*(SIDE_COLS+1)+column,outerRadius=CANDLE_RADIUS*(1+.006*Math.sin(angle*5+this.index))-simulation.shellCurl*.12,innerRadius=clamp(simulation.shellInnerRadius,.015,outerRadius*.92),radius=lerp(innerRadius,outerRadius,amount);
+          topCoatingPositions[vertex*3]=Math.cos(angle)*radius+this.topBendX;topCoatingPositions[vertex*3+1]=simulation.shellHeight-simulation.shellCurl*(1-amount)-simulation.shellCurl*.15*amount+Math.sin(amount*Math.PI)*.018;topCoatingPositions[vertex*3+2]=Math.sin(angle)*radius+this.topBendZ;
         }
         this.topCoatingGeometry.attributes.position.needsUpdate=true;this.topCoatingGeometry.computeVertexNormals();this.topCoatingGeometry.computeBoundingSphere();
-        const hasCandle=simulation.height>.025;this.coreMesh.visible=hasCandle;this.sideMesh.visible=hasCandle;this.topMesh.visible=hasCandle;this.topCoatingMesh.visible=hasCandle;
+        const hasCandle=simulation.height>.025,hasShell=simulation.shellHeight>.025;this.coreMesh.visible=hasCandle;this.sideMesh.visible=hasShell;this.topMesh.visible=hasCandle;this.topCoatingMesh.visible=hasShell;
         const hasPool=hasCandle&&simulation.poolRadius>.008&&simulation.topMelt>.025;this.pool.visible=hasPool;this.innerWall.visible=hasPool&&simulation.poolDepth>.006;
-        if(hasPool){this.pool.position.y=simulation.height-simulation.poolDepth+.009;this.pool.scale.set(simulation.poolRadius*.96,simulation.poolRadius*.96,1);this.poolMaterial.opacity=.48+simulation.topMelt*.42;this.innerWall.position.y=simulation.height-simulation.poolDepth*.5;this.innerWall.scale.set(simulation.poolRadius,simulation.poolDepth,simulation.poolRadius);}
-        const wickLength=.16+simulation.wickChar*.1,wickBase=simulation.height-simulation.poolDepth;this.wick.visible=hasCandle;this.wick.scale.y=wickLength;this.wick.position.y=wickBase+wickLength*.5;this.wick.rotation.z=.08*Math.sin(time*.7+this.index)+simulation.wickChar*.24;this.wick.rotation.x=.06*Math.cos(time*.53+this.index);
+        if(hasPool){this.pool.position.set(this.topBendX,simulation.height-simulation.poolDepth+.009,this.topBendZ);this.pool.scale.set(simulation.poolRadius*.96,simulation.poolRadius*.96,1);this.poolMaterial.opacity=.48+simulation.topMelt*.42;this.innerWall.position.set(this.topBendX,simulation.height-simulation.poolDepth*.5,this.topBendZ);this.innerWall.scale.set(simulation.poolRadius,simulation.poolDepth,simulation.poolRadius);}
+        const wickLength=.16+simulation.wickChar*.1,wickBase=coreVisualHeight-simulation.poolDepth;this.wick.visible=hasCandle;this.wick.scale.y=wickLength;this.wick.position.set(this.topBendX,wickBase+wickLength*.5,this.topBendZ);this.wick.rotation.z=.08*Math.sin(time*.7+this.index)+simulation.wickChar*.24;this.wick.rotation.x=.06*Math.cos(time*.53+this.index);
         const char=clamp(simulation.wickChar+smoothstep(180,500,simulation.wickTemperature)*.35,0,1);this.wickMaterial.color.setRGB(lerp(.93,.07,char),lerp(.9,.05,char),lerp(.8,.035,char));
-        this.flame.group.position.set(-Math.sin(this.wick.rotation.z)*wickLength,wickBase+wickLength-.025,Math.sin(this.wick.rotation.x)*wickLength);this.pickTarget.position.copy(this.flame.group.position);this.pickTarget.position.y+=.07;this.pickTarget.visible=hasCandle;
-        const heatGlow=clamp((simulation.topTemperature-60)/140,0,1)*simulation.flame;this.coreMaterial.emissive.setRGB(heatGlow*.12,heatGlow*.025,heatGlow*.004);this.sideMaterial.emissive.copy(this.coreMaterial.emissive);this.topMaterial.emissive.copy(this.coreMaterial.emissive);this.topCoatingMaterial.emissive.copy(this.coreMaterial.emissive);
+        if(simulation.dualBurn){this.flame.group.position.set(this.topBendX,simulation.upperFront,this.topBendZ);this.midFlame.group.position.set(this.topBendX,simulation.lowerFront,this.topBendZ);}else this.flame.group.position.set(this.topBendX-Math.sin(this.wick.rotation.z)*wickLength,wickBase+wickLength-.025,this.topBendZ+Math.sin(this.wick.rotation.x)*wickLength);
+        this.pickTarget.position.copy(this.flame.group.position);this.pickTarget.position.y+=.07;this.pickTarget.visible=hasCandle;this.midPickTarget.position.set(this.topBendX,simulation.midWickZ,this.topBendZ);this.midPickTarget.visible=hasCandle&&simulation.midWickExposure>.2;
+        this.dualLowerCap.visible=simulation.dualBurn;this.dualUpperCap.visible=simulation.dualBurn;if(simulation.dualBurn){this.dualLowerCap.position.set(this.topBendX,simulation.lowerFront,this.topBendZ);this.dualUpperCap.position.set(this.topBendX,simulation.upperFront,this.topBendZ);this.dualLowerCap.scale.set(CANDLE_RADIUS*.9,CANDLE_RADIUS*.9,1);this.dualUpperCap.scale.set(CANDLE_RADIUS*.9,CANDLE_RADIUS*.9,1);}
+        const heatGlow=clamp((simulation.topTemperature-60)/140,0,1)*simulation.flame;this.coreMaterial.emissive.setRGB(heatGlow*.1,heatGlow*.025,heatGlow*.004);this.sideMaterial.emissive.setRGB(heatGlow*.3,heatGlow*.008,heatGlow*.018);this.topMaterial.emissive.copy(this.coreMaterial.emissive);this.topCoatingMaterial.emissive.copy(this.sideMaterial.emissive);
+        this.shellGlow.position.set(this.topBendX,(simulation.height+simulation.shellHeight)*.5,this.topBendZ);this.shellGlow.intensity=simulation.flame*(.35+simulation.overhangMillimeters*.025);
         this.puddle.visible=simulation.puddle>.005;const puddleScale=.1+Math.sqrt(simulation.puddle)*.43;this.puddle.scale.set(puddleScale,puddleScale,1);this.puddle.material.opacity=.35+simulation.puddle*.45;this.updateDrips();
       }
       updateDrips(){
         for(let index=0;index<64;index++){
-          const drip=this.simulation.drips[index];if(drip){const radius=CANDLE_RADIUS+.018;this.dummy.position.set(Math.cos(drip.angle)*radius,drip.y,Math.sin(drip.angle)*radius);this.dummy.rotation.set(0,-drip.angle,0);this.dummy.scale.set(drip.scale,drip.scale*(1.25+drip.speed*4),drip.scale);}else{this.dummy.position.set(0,-10,0);this.dummy.scale.set(0,0,0);}
+          const drip=this.simulation.drips[index];if(drip&&!drip.dead){this.dummy.position.set(drip.x,drip.y,drip.z);this.dummy.rotation.set(0,-drip.angle,0);this.dummy.scale.set(drip.scale,drip.scale*(1.25+drip.speed*4),drip.scale);this.dripWorld.copy(this.dummy.position);this.group.localToWorld(this.dripWorld);if(this.dripWorld.y<CANDLE_BASE_Y+.02){this.simulation.collectDrip(drip);this.dummy.scale.set(0,0,0);}}else{this.dummy.position.set(0,-10,0);this.dummy.scale.set(0,0,0);}
           this.dummy.updateMatrix();this.dripMesh.setMatrixAt(index,this.dummy.matrix);
         }
         this.dripMesh.instanceMatrix.needsUpdate=true;
       }
       update(time,realDt,speed){
         this.geometryClock+=realDt;const interval=speed >= 10 ? .033 : .08;if(this.geometryClock>=interval){this.updateGeometry(time);this.geometryClock=0;}
-        const simulation=this.simulation,visible=simulation.lit&&simulation.flame>.015&&simulation.height>.025;this.flame.group.visible=visible;
-        if(visible){
-          this.group.getWorldQuaternion(this.parentQuaternion);const tilt=clamp(environment.windSpeed*.045,0,.32)*simulation.flame;this.windDirection.set(environment.dirX*Math.sin(tilt),Math.cos(tilt),environment.dirZ*Math.sin(tilt)).normalize();this.desiredQuaternion.setFromUnitVectors(this.up,this.windDirection);this.flame.group.quaternion.copy(this.parentQuaternion.invert().multiply(this.desiredQuaternion));
-          const flicker=1+Math.sin(time*17+this.index*4)*.055+Math.sin(time*27+this.index)*.035,strength=simulation.flame*flicker,windStretch=1+environment.windSpeed*.035;
-          this.flame.group.scale.set(strength*(.92+flicker*.08)*windStretch,strength*(.9+flicker*.16)/(1+environment.windSpeed*.025),strength*(.92+flicker*.08)*windStretch);this.flame.light.intensity=11*simulation.flame*flicker/(1+environment.windSpeed*.04);this.flame.glow.material.opacity=.2*simulation.flame;
-          const heat=clamp((simulation.flameTemperature-700)/700,0,1);this.flame.uniforms.uTime.value=time+this.index*7;this.flame.uniforms.uStrength.value=simulation.flame;this.flame.uniforms.uHeat.value=heat;this.flame.light.color.setRGB(1,.35+heat*.5,.08+heat*.3);
-        }else this.flame.light.intensity=0;this.updateDrips();
+        const simulation=this.simulation,dual=simulation.dualBurn&&simulation.dualFlame>.015,main=dual||(simulation.lit&&simulation.flame>.015&&simulation.height>.025);this.flame.group.visible=main;this.midFlame.group.visible=dual;
+        if(main||dual){
+          this.group.getWorldQuaternion(this.parentQuaternion);const tilt=clamp(environment.windSpeed*.045,0,.32)*(dual?simulation.dualFlame:simulation.flame);this.windDirection.set(environment.dirX*Math.sin(tilt),Math.cos(tilt),environment.dirZ*Math.sin(tilt)).normalize();this.desiredQuaternion.setFromUnitVectors(this.up,this.windDirection);const localRotation=this.parentQuaternion.invert().multiply(this.desiredQuaternion),flicker=1+Math.sin(time*17+this.index*4)*.055+Math.sin(time*27+this.index)*.035,windStretch=1+environment.windSpeed*.035;
+          const flames=dual?[this.flame,this.midFlame]:[this.flame];for(const flame of flames){const strength=(dual?simulation.dualFlame:simulation.flame)*flicker;flame.group.quaternion.copy(localRotation);flame.group.scale.set(strength*(.92+flicker*.08)*windStretch,strength*(.9+flicker*.16)/(1+environment.windSpeed*.025),strength*(.92+flicker*.08)*windStretch);flame.light.intensity=11*(dual?simulation.dualFlame:simulation.flame)*flicker/(1+environment.windSpeed*.04);flame.glow.material.opacity=.2*(dual?simulation.dualFlame:simulation.flame);const heat=clamp((simulation.flameTemperature-700)/700,0,1);flame.uniforms.uTime.value=time+this.index*7;flame.uniforms.uStrength.value=dual?simulation.dualFlame:simulation.flame;flame.uniforms.uHeat.value=heat;flame.light.color.setRGB(1,.35+heat*.5,.08+heat*.3);}
+          this.shellGlow.intensity=(dual?simulation.dualFlame:simulation.flame)*(.35+simulation.overhangMillimeters*.025);
+        }else{this.flame.light.intensity=0;this.midFlame.light.intensity=0;this.shellGlow.intensity=0;}this.updateDrips();
       }
     }
 
-    const candles=[],candleTabs=document.getElementById('candleTabs'),hint=document.getElementById('hint'),speeds=[1,10,50];
+    const candles=[],candleTabs=document.getElementById('candleTabs'),hint=document.getElementById('hint'),speeds=[1,10,50,100,250];
     let selectedCandle=0,currentTool='finger',speedIndex=0;
     const environment={baseWind:.6,windSpeed:.6,gust:0,gustTarget:0,gustTimer:0,direction:.4,dirX:Math.cos(.4),dirZ:Math.sin(.4),time:0,random:mulberry32(7727)};
     function updateEnvironment(dt){
-      environment.time+=dt;environment.gustTimer-=dt;
-      if(environment.gustTimer<=0){environment.gustTarget=(environment.random()-.5)*2.2;environment.gustTimer=.7+environment.random()*1.8;}
-      environment.gust+=(environment.gustTarget-environment.gust)*dt*1.25;environment.windSpeed=Math.max(0,environment.baseWind+environment.gust);
-      environment.direction+=dt*(.08*Math.sin(environment.time*.37)+.035*Math.sin(environment.time*.83));environment.dirX=Math.cos(environment.direction);environment.dirZ=Math.sin(environment.direction);
+      environment.time+=dt;environment.gustTimer-=dt;if(environment.gustTimer<=0){environment.gustTarget=(environment.random()-.5)*2.2;environment.gustTimer=.7+environment.random()*1.8;}
+      environment.gust+=(environment.gustTarget-environment.gust)*dt*1.25;environment.windSpeed=Math.max(0,environment.baseWind+environment.gust);environment.direction+=dt*(.08*Math.sin(environment.time*.37)+.035*Math.sin(environment.time*.83));environment.dirX=Math.cos(environment.direction);environment.dirZ=Math.sin(environment.direction);
     }
     function setHint(html){hint.innerHTML=html;}
-    const transformAxis=new THREE.Vector3(),transformTilt=new THREE.Quaternion(),transformYaw=new THREE.Quaternion(),transformUp=new THREE.Vector3(0,1,0);
+    const transformAxis=new THREE.Vector3(),transformTilt=new THREE.Quaternion(),transformYaw=new THREE.Quaternion(),transformUp=new THREE.Vector3(0,1,0),dynamicAxis=new THREE.Vector3(),dynamicTilt=new THREE.Quaternion(),stackTop=new THREE.Vector3(),fallAxis=new THREE.Vector3(),fallRotation=new THREE.Quaternion();
     function updateCandleTransform(view){
-      const angle=view.baseAngle;view.group.position.set(Math.cos(angle)*view.baseRadius,CANDLE_BASE_Y,Math.sin(angle)*view.baseRadius);
-      const tilt=clamp(view.baseTilt+(view.baseRadius-2.55)*.38,-.07,.28);view.tilt=tilt;transformAxis.set(-Math.sin(angle),0,Math.cos(angle));transformTilt.setFromAxisAngle(transformAxis,tilt);transformYaw.setFromAxisAngle(transformUp,-angle);view.group.quaternion.copy(transformTilt).multiply(transformYaw);view.group.updateMatrixWorld(true);
+      if(view.stackedOn)return;const angle=view.baseAngle;view.group.position.set(Math.cos(angle)*view.baseRadius,CANDLE_BASE_Y,Math.sin(angle)*view.baseRadius);
+      const tilt=clamp(view.baseTilt+(view.baseRadius-2.55)*.38,-.07,.28);view.tilt=tilt;transformAxis.set(-Math.sin(angle),0,Math.cos(angle));transformTilt.setFromAxisAngle(transformAxis,tilt);transformYaw.setFromAxisAngle(transformUp,-angle);
+      const direction=view.simulation.bucklingDirection;dynamicAxis.set(Math.sin(direction),0,-Math.cos(direction));dynamicTilt.setFromAxisAngle(dynamicAxis,view.simulation.bucklingAngle*.35);view.group.quaternion.copy(dynamicTilt).multiply(transformTilt).multiply(transformYaw);view.group.updateMatrixWorld(true);
     }
-    function disposeView(view){
-      scene.remove(view.group);const materials=new Set();view.group.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material){if(Array.isArray(object.material))object.material.forEach(material=>materials.add(material));else materials.add(object.material);}});materials.forEach(material=>material.dispose());if(view.coreMaterial.map)view.coreMaterial.map.dispose();if(view.sideMaterial.map)view.sideMaterial.map.dispose();
+    function updateStackTransform(view){
+      if(!view.stackedOn||!view.attached)return;const parent=view.stackedOn;parent.group.updateWorldMatrix(true,false);stackTop.set(0,parent.simulation.shellHeight+.015,0);parent.group.localToWorld(stackTop);view.group.position.copy(stackTop);view.group.quaternion.copy(parent.group.quaternion);view.group.rotateY(view.stackYaw);view.group.updateMatrixWorld(true);
     }
+    function getBondStrength(parent){return smoothstep(50,88,Math.max(parent.simulation.topTemperature,parent.simulation.shellTemperature));}
+    function detachStack(view){
+      if(!view.attached)return;const parent=view.stackedOn;view.attached=false;view.bondTimer=0;parent.simulation.externalLoad=0;view.fallStartPosition=view.group.position.clone();view.fallStartQuaternion=view.group.quaternion.clone();view.fallAngle=0;view.fallVelocity=.25;view.fallDirection=view.simulation.random()*TAU;view.fallen=false;
+    }
+    function stackCandle(parent){
+      if(!parent||parent.stackedOn||parent.stackedView||parent.fallen||candles.length>=12)return null;
+      const simulation=new CandleSimulation(candles.length);simulation.diameterMm=Number(document.getElementById('diameterSlider').value);const view=new CandleView(simulation,candles.length);view.group.scale.set(simulation.diameterScale(),1,simulation.diameterScale());view.stackedOn=parent;view.stackYaw=simulation.random()*TAU;view.attached=true;view.bondStrength=getBondStrength(parent);parent.stackedView=view;parent.simulation.externalLoad=.55;scene.add(view.group);updateStackTransform(view);candles.push(view);selectedCandle=candles.length-1;buildTabs();updateUI();
+      if(view.bondStrength<.22){detachStack(view);setHint('<strong>Zu kalt:</strong> Das neue Wachs haftet nicht und der Aufsatz kippt zur Seite.');}else setHint('<strong>Heiß aufgesetzt:</strong> Das weiche Wachs verbindet beide Kerzen. Beim Abkühlen kann die Verbindung wieder lösen.');return view;
+    }
+    function updateStackPhysics(view,dt){
+      if(!view.stackedOn)return;const parent=view.stackedOn;
+      if(view.attached){
+        const target=getBondStrength(parent);view.bondStrength+=(target-view.bondStrength)*dt*2;view.bondTimer=target<.2?view.bondTimer+dt:Math.max(0,view.bondTimer-dt*2);parent.simulation.externalLoad=.55;
+        if(view.bondTimer>.7||parent.simulation.bucklingAngle>.75)detachStack(view);return;
+      }
+      if(view.fallen)return;view.fallVelocity+=dt*3.2;view.fallAngle=Math.min(Math.PI/2,view.fallAngle+view.fallVelocity*dt);const progress=clamp(view.fallAngle/(Math.PI/2),0,1);
+      fallAxis.set(Math.sin(view.fallDirection),0,-Math.cos(view.fallDirection));fallRotation.setFromAxisAngle(fallAxis,view.fallAngle);view.group.quaternion.copy(fallRotation).multiply(view.fallStartQuaternion);view.group.position.copy(view.fallStartPosition);view.group.position.y=lerp(view.fallStartPosition.y,CANDLE_BASE_Y+.34,progress*progress);view.group.position.x+=Math.cos(view.fallDirection)*progress*.35;view.group.position.z+=Math.sin(view.fallDirection)*progress*.35;
+      if(view.fallAngle>=Math.PI/2){view.fallen=true;view.fallVelocity=0;view.group.position.y=CANDLE_BASE_Y+.34;setHint('<strong>Aufsatz umgefallen:</strong> Die kalte Verbindung hat nicht gehalten; die Kerze bleibt liegen.');}
+    }
+    function advanceStack(view,seconds){for(let step=0;step<Math.ceil(seconds*60);step++)updateStackPhysics(view,FIXED_DT);if(view.attached)updateStackTransform(view);}
+    function disposeView(view){scene.remove(view.group);const materials=new Set();view.group.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material){if(Array.isArray(object.material))object.material.forEach(material=>materials.add(material));else materials.add(object.material);}});materials.forEach(material=>material.dispose());if(view.coreMaterial.map)view.coreMaterial.map.dispose();if(view.sideMaterial.map)view.sideMaterial.map.dispose();}
     function buildTabs(){
-      candleTabs.innerHTML='';candles.forEach((candle,index)=>{const button=document.createElement('button');button.className='candleTab';button.style.setProperty('--candle',`#${candleColors[index].toString(16).padStart(6,'0')}`);button.textContent=String(index+1);button.setAttribute('aria-label',`Kerze ${index+1} auswählen`);button.addEventListener('click',()=>{selectedCandle=index;updateUI();});candleTabs.appendChild(button);});
+      candleTabs.innerHTML='';candleTabs.style.gridTemplateColumns=`repeat(${Math.min(4,Math.max(1,candles.length))},1fr)`;
+      candles.forEach((candle,index)=>{const button=document.createElement('button');button.className='candleTab';button.style.setProperty('--candle',`#${candleColors[index%candleColors.length].toString(16).padStart(6,'0')}`);button.textContent=String(index+1);button.setAttribute('aria-label',`Kerze ${index+1} auswählen`);button.addEventListener('click',()=>{selectedCandle=index;updateUI();});candleTabs.appendChild(button);});
     }
     function buildCandles(count){
       while(candles.length)disposeView(candles.pop());
       for(let index=0;index<count;index++){
-        const simulation=new CandleSimulation(index),view=new CandleView(simulation,index),angle=Math.PI/4+index*TAU/4;view.baseAngle=angle;view.homeAngle=angle;view.baseRadius=2.55+(index % 2 ? .035 : -.025);view.homeRadius=view.baseRadius;view.baseTilt=.025+(index%3)*.012;view.homeTilt=view.baseTilt;scene.add(view.group);updateCandleTransform(view);candles.push(view);
+        const simulation=new CandleSimulation(index);simulation.diameterMm=Number(document.getElementById('diameterSlider').value);const view=new CandleView(simulation,index);view.group.scale.set(simulation.diameterScale(),1,simulation.diameterScale());const angle=Math.PI/4+index*TAU/4;view.baseAngle=angle;view.homeAngle=angle;view.baseRadius=2.55+(index % 2 ? .035 : -.025);view.homeRadius=view.baseRadius;view.baseTilt=.025+(index%3)*.012;view.homeTilt=view.baseTilt;scene.add(view.group);updateCandleTransform(view);candles.push(view);
       }
       selectedCandle=0;buildTabs();updateUI();
     }
     function updateUI(){
-      const view=candles[selectedCandle];if(!view)return;const simulation=view.simulation;document.getElementById('selectedCandle').textContent=`Kerze ${selectedCandle+1}`;
-      const state=document.getElementById('candleState');state.textContent=simulation.stateLabel;state.classList.toggle('burning',simulation.lit);
-      document.getElementById('waxTemperature').textContent=`${Math.round(simulation.topTemperature)} °C`;document.getElementById('wickTemperature').textContent=`${Math.round(simulation.wickTemperature)} °C`;
-      document.getElementById('flameTemperature').textContent=simulation.flame>.02?`${Math.round(simulation.flameTemperature)} °C`:'–';document.getElementById('coatingRemaining').textContent=`${Math.round(simulation.coatingPercent)} %`;
-      document.getElementById('wallThickness').textContent=simulation.poolRadius>.008?`${simulation.wallMillimeters.toFixed(1)} mm`:'massiv';document.getElementById('remainingHeight').textContent=`${Math.round(simulation.height*100)} mm`;
-      const remaining=clamp(simulation.height/CANDLE_HEIGHT,0,1);document.getElementById('burnProgress').style.transform=`scaleX(${remaining})`;document.getElementById('burnPercent').textContent=`${Math.round((1-remaining)*100)} %`;document.getElementById('windValue').textContent=`${environment.windSpeed.toFixed(1).replace('.',',')} m/s`;
+      const view=candles[selectedCandle];if(!view)return;const simulation=view.simulation;document.getElementById('selectedCandle').textContent=`Kerze ${selectedCandle+1}${view.stackedOn?' · Aufsatz':''}`;
+      const state=document.getElementById('candleState');state.textContent=simulation.stateLabel;state.classList.toggle('burning',simulation.lit);document.getElementById('waxTemperature').textContent=`${Math.round(simulation.topTemperature)} °C`;document.getElementById('wickTemperature').textContent=`${Math.round(simulation.wickTemperature)} °C`;
+      document.getElementById('flameTemperature').textContent=simulation.flame>.02?`${Math.round(simulation.flameTemperature)} °C`:'–';const coating=document.getElementById('coatingRemaining');coating.textContent=`${Math.round(simulation.coatingPercent)} %`;coating.title=`Mantel ${Math.round(simulation.shellTemperature)} °C · Überstand ${simulation.overhangMillimeters.toFixed(1)} mm`;
+      const wall=document.getElementById('wallThickness');wall.textContent=simulation.poolRadius>.008?`${simulation.wallMillimeters.toFixed(1)} mm`:'massiv';wall.title=`Resttragfähigkeit ${(simulation.supportIntegrity*100).toFixed(0)} % · Neigung ${(simulation.bucklingAngle*180/Math.PI).toFixed(0)}°`;
+      document.getElementById('remainingHeight').textContent=`${Math.round(simulation.height*100)} mm`;const remaining=clamp(simulation.height/CANDLE_HEIGHT,0,1);document.getElementById('burnProgress').style.transform=`scaleX(${remaining})`;document.getElementById('burnPercent').textContent=`${Math.round((1-remaining)*100)} %`;const estimate=simulation.estimatedHours(),estimateText=estimate>=10?Math.round(estimate).toString():estimate.toFixed(1).replace('.',',');document.getElementById('burnTimeEstimate').textContent=`≈ ${estimateText} h bei 1×`;document.getElementById('windValue').textContent=`${environment.windSpeed.toFixed(1).replace('.',',')} m/s`;
       Array.from(candleTabs.children).forEach((button,index)=>{button.classList.toggle('active',index===selectedCandle);button.classList.toggle('burning',candles[index].simulation.lit);});
     }
     function setTool(tool){
-      currentTool=tool;document.querySelectorAll('[data-tool]').forEach(button=>{const active=button.dataset.tool===tool;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});fingerGroup.visible=false;lighterGroup.visible=false;baseMarker.visible=false;
-      if(tool==='finger')setHint('<strong>Finger:</strong> warmes Wachs drücken, zum Ritzen ziehen. Leere Fläche zieht die Kamera.');
-      else if(tool==='lighter')setHint('<strong>Feuerzeug:</strong> Docht zum Zünden oder beliebige Wachsstelle zum lokalen Erweichen gedrückt halten.');
-      else setHint('<strong>Kerzenfuß:</strong> Unten an einer Kerze ziehen. Nach außen schieben neigt sie zur Mitte.');
+      currentTool=tool;document.querySelectorAll('[data-tool]').forEach(button=>{const active=button.dataset.tool===tool;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});fingerGroup.visible=false;lighterGroup.visible=false;baseMarker.visible=false;stackMarker.visible=false;
+      if(tool==='finger')setHint('<strong>Finger:</strong> Kern und roten Mantel getrennt bearbeiten. Tiefes Ritzen schwächt die tragende Struktur.');
+      else if(tool==='lighter')setHint('<strong>Feuerzeug:</strong> Docht zum Zünden oder eine Wachsstelle zum lokalen Erweichen gedrückt halten.');
+      else if(tool==='base')setHint('<strong>Kerzenfuß:</strong> Unten an einer Kerze ziehen. Nach außen schieben neigt sie zur Mitte.');
+      else setHint('<strong>Aufsetzen:</strong> Oben auf eine freie Kerze klicken. Nur heißes Wachs hält den neuen Aufsatz.');
     }
-    function cycleSpeed(){
-      speedIndex=(speedIndex+1)%speeds.length;const speed=speeds[speedIndex];document.getElementById('speedValue').textContent=`${speed}×`;document.getElementById('speedButton').classList.toggle('fast',speed>1);setHint(`<strong>Abbrand-Tempo ${speed}×:</strong> ${speed===1?'Echtzeit-Näherung':speed===10?'schneller Zeitraffer':'maximaler Zeitraffer mit festen Zeitschritten'}.`);
-    }
-    document.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>setTool(button.dataset.tool)));document.getElementById('speedButton').addEventListener('click',cycleSpeed);
-    document.getElementById('windSlider').addEventListener('input',event=>{environment.baseWind=Number(event.target.value);});
+    function cycleSpeed(){speedIndex=(speedIndex+1)%speeds.length;const speed=speeds[speedIndex],description=speed===1?'reale Stundenmaßstab':speed===10?'zehnfacher Zeitraffer':speed===50?'fünfzigfacher Zeitraffer':speed===100?'hundertfacher Zeitraffer':'zweihundertfünfzigfacher Zeitraffer';document.getElementById('speedValue').textContent=`${speed}×`;document.getElementById('speedButton').classList.toggle('fast',speed>1);setHint(`<strong>Abbrand-Tempo ${speed}×:</strong> ${description} mit festen Zeitschritten.`);}
+    document.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>setTool(button.dataset.tool)));document.getElementById('speedButton').addEventListener('click',cycleSpeed);document.getElementById('windSlider').addEventListener('input',event=>{environment.baseWind=Number(event.target.value);});
+    document.getElementById('diameterSlider').addEventListener('input',event=>{const diameter=Number(event.target.value);document.getElementById('diameterValue').textContent=`${diameter} mm`;candles.forEach(view=>{view.simulation.diameterMm=diameter;view.group.scale.set(view.simulation.diameterScale(),1,view.simulation.diameterScale());});updateUI();});
     document.getElementById('candleCount').addEventListener('change',event=>{buildCandles(Number(event.target.value));setHint(`<strong>${event.target.value} ${event.target.value==='1'?'Kerze':'Kerzen'}:</strong> Szene neu aufgebaut. Zum Starten das Feuerzeug wählen.`);});
-    document.getElementById('resetButton').addEventListener('click',()=>{
-      candles.forEach(candle=>{candle.simulation.reset();candle.lighterAim=null;candle.baseAngle=candle.homeAngle;candle.baseRadius=candle.homeRadius;candle.baseTilt=candle.homeTilt;updateCandleTransform(candle);candle.geometryClock=1;candle.updateGeometry(0);});setHint('<strong>Neu gestartet:</strong> Alle Kerzen sind kalt und aufgerichtet. Feuerzeug wählen und einen Docht gedrückt halten.');updateUI();
-    });
+    document.getElementById('resetButton').addEventListener('click',()=>{buildCandles(Number(document.getElementById('candleCount').value));setHint('<strong>Neu gestartet:</strong> Alle Kerzen und Aufsätze wurden entfernt. Feuerzeug wählen und einen Docht gedrückt halten.');});
     const helpDialog=document.getElementById('helpDialog');document.getElementById('helpButton').addEventListener('click',()=>helpDialog.showModal());document.getElementById('closeHelp').addEventListener('click',()=>helpDialog.close());helpDialog.addEventListener('click',event=>{if(event.target===helpDialog)helpDialog.close();});
 
     const fingerGroup=new THREE.Group(),fingerMaterial=new THREE.MeshStandardMaterial({color:0xd9a077,roughness:.72}),fingerMesh=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.24,5,10),fingerMaterial);fingerMesh.castShadow=true;fingerGroup.add(fingerMesh);
     const nail=new THREE.Mesh(new THREE.SphereGeometry(.047,10,8),new THREE.MeshStandardMaterial({color:0xe8c4aa,roughness:.45}));nail.scale.set(.8,1.25,.35);nail.position.set(0,-.1,.052);fingerGroup.add(nail);fingerGroup.visible=false;scene.add(fingerGroup);
     const lighterGroup=new THREE.Group(),lighterBody=new THREE.Mesh(new THREE.BoxGeometry(.18,.3,.11),new THREE.MeshStandardMaterial({color:0x252b2c,roughness:.3,metalness:.65}));lighterGroup.add(lighterBody);
-    const lighterTop=new THREE.Mesh(new THREE.BoxGeometry(.19,.075,.12),new THREE.MeshStandardMaterial({color:0xaab1b2,roughness:.22,metalness:.9}));lighterTop.position.y=.18;lighterGroup.add(lighterTop);
-    const lighterFlame=createFlame();lighterFlame.group.position.y=.22;lighterFlame.group.scale.setScalar(.48);lighterGroup.add(lighterFlame.group);lighterGroup.visible=false;scene.add(lighterGroup);
+    const lighterTop=new THREE.Mesh(new THREE.BoxGeometry(.19,.075,.12),new THREE.MeshStandardMaterial({color:0xaab1b2,roughness:.22,metalness:.9}));lighterTop.position.y=.18;lighterGroup.add(lighterTop);const lighterFlame=createFlame();lighterFlame.group.position.y=.22;lighterFlame.group.scale.setScalar(.48);lighterGroup.add(lighterFlame.group);lighterGroup.visible=false;scene.add(lighterGroup);
     const baseMarker=new THREE.Mesh(new THREE.RingGeometry(.37,.43,40),new THREE.MeshBasicMaterial({color:0xe2bd77,transparent:true,opacity:.72,side:THREE.DoubleSide,depthWrite:false}));baseMarker.rotation.x=-Math.PI/2;baseMarker.visible=false;scene.add(baseMarker);
+    const stackMarker=new THREE.Mesh(new THREE.RingGeometry(.12,.2,32),new THREE.MeshBasicMaterial({color:0xffd88a,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));stackMarker.rotation.x=-Math.PI/2;stackMarker.visible=false;scene.add(stackMarker);
 
-    const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),upVector=new THREE.Vector3(0,1,0),dragPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-CANDLE_BASE_Y),dragPoint=new THREE.Vector3();
+    const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),upVector=new THREE.Vector3(0,1,0),dragPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-CANDLE_BASE_Y),dragPoint=new THREE.Vector3(),markerPosition=new THREE.Vector3();
     let hoveredHit=null,activePointer=null,fingerCandle=null,lighterCandle=null,baseCandle=null;
     function setRaycaster(event){const rectangle=canvas.getBoundingClientRect();pointer.x=(event.clientX-rectangle.left)/rectangle.width*2-1;pointer.y=-(event.clientY-rectangle.top)/rectangle.height*2+1;raycaster.setFromCamera(pointer,camera);}
-    function pick(event){
-      setRaycaster(event);const targets=[];candles.forEach(candle=>{if(candle.simulation.height>.025)targets.push(candle.coreMesh,candle.sideMesh,candle.topMesh,candle.topCoatingMesh,candle.pickTarget);});const hits=raycaster.intersectObjects(targets,false);return hits[0]||null;
-    }
-    function isWickHit(hit){
-      if(!hit)return false;if(hit.object.userData.wick)return true;const view=hit.object.userData.candle;if(!view)return false;const wickPosition=new THREE.Vector3();view.pickTarget.getWorldPosition(wickPosition);return hit.point.distanceTo(wickPosition)<.43;
-    }
+    function pick(event){setRaycaster(event);const targets=[];candles.forEach(candle=>{if(candle.simulation.height>.025)targets.push(candle.coreMesh,candle.sideMesh,candle.topMesh,candle.topCoatingMesh,candle.pickTarget,candle.midPickTarget);});const hits=raycaster.intersectObjects(targets,false);return hits[0]||null;}
+    function isWickHit(hit){if(!hit)return false;if(hit.object.userData.wick||hit.object.userData.midWick)return true;const view=hit.object.userData.candle;if(!view)return false;const wickPosition=new THREE.Vector3();view.pickTarget.getWorldPosition(wickPosition);return hit.point.distanceTo(wickPosition)<.43;}
     function localHit(view,hit){view.group.updateWorldMatrix(true,false);const local=view.group.worldToLocal(hit.point.clone());return{local,angle:Math.atan2(local.z,local.x),z:clamp(local.y/CANDLE_HEIGHT,0,1)};}
-    function makeLighterAim(view,hit){const local=localHit(view,hit),wick=isWickHit(hit);return{angle:wick?0:local.angle,z:wick?view.simulation.height/CANDLE_HEIGHT:local.z,wick};}
-    function placeFinger(hit,pressed){
-      if(!hit){fingerGroup.visible=false;return;}const normal=hit.face?hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize():upVector.clone();fingerGroup.position.copy(hit.point).addScaledVector(normal,pressed ? .15 : .22);fingerGroup.quaternion.setFromUnitVectors(upVector,normal);fingerGroup.scale.setScalar(pressed ? .88 : 1);fingerGroup.visible=currentTool==='finger';
-    }
-    function placeLighter(hit,active){
-      if(!hit){lighterGroup.visible=false;return;}lighterGroup.position.copy(hit.point).add(new THREE.Vector3(.2,.12,.2));lighterGroup.quaternion.copy(camera.quaternion);lighterGroup.visible=currentTool==='lighter';lighterFlame.group.visible=active;lighterFlame.light.intensity=active?2.5:0;
-    }
+    function makeLighterAim(view,hit){if(hit.object.userData.midWick)return{angle:0,z:view.simulation.midWickZ/CANDLE_HEIGHT,wick:false,mid:true};const local=localHit(view,hit),wick=isWickHit(hit);return{angle:wick?0:local.angle,z:wick?view.simulation.height/CANDLE_HEIGHT:local.z,wick,mid:false};}
+    function placeFinger(hit,pressed){if(!hit){fingerGroup.visible=false;return;}const normal=hit.face?hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize():upVector.clone();fingerGroup.position.copy(hit.point).addScaledVector(normal,pressed ? .15 : .22);fingerGroup.quaternion.setFromUnitVectors(upVector,normal);fingerGroup.scale.setScalar(pressed ? .88 : 1);fingerGroup.visible=currentTool==='finger';}
+    function placeLighter(hit,active){if(!hit){lighterGroup.visible=false;return;}lighterGroup.position.copy(hit.point).add(new THREE.Vector3(.2,.12,.2));lighterGroup.quaternion.copy(camera.quaternion);lighterGroup.visible=currentTool==='lighter';lighterFlame.group.visible=active;lighterFlame.light.intensity=active?2.5:0;}
     function applyFingerAtHit(view,hit,scratch){
       const local=localHit(view,hit),result=view.simulation.applyFinger(local.angle,local.z,scratch ? .24 : .48,scratch);view.geometryClock=1;
-      if(result.hole)setHint('<strong>Loch geöffnet:</strong> Bei ausreichender Temperatur läuft flüssiges Wachs heraus.');else if(result.softness<.015)setHint('<strong>Noch zu kalt:</strong> Das feste Wachs gibt kaum nach. Erst lokal erwärmen.');else if(scratch)setHint('<strong>Wachs geritzt:</strong> Weiterziehen vertieft die Ritze und trägt den roten Überzug ab.');else setHint('<strong>Wachs eindrücken:</strong> Die Verformung hängt von der lokalen Temperatur ab.');
+      if(result.hole)setHint('<strong>Kern durchbrochen:</strong> Flüssiges weißes Wachs kann auslaufen; die Reststruktur trägt weniger Last.');else if(result.coatingHole)setHint('<strong>Roter Mantel geöffnet:</strong> Der hitzebeständigere Überzug ist aufgerissen.');else if(result.softness<.015&&result.coatingSoftness<.015)setHint('<strong>Noch zu kalt:</strong> Kern und Mantel sind fest.');else setHint('<strong>Material bearbeitet:</strong> Weißer Kern und roter Mantel reagieren bei unterschiedlichen Temperaturen.');
     }
-    function updateBaseFromPointer(event,view){
-      setRaycaster(event);if(!raycaster.ray.intersectPlane(dragPlane,dragPoint))return;const rawAngle=Math.atan2(dragPoint.z,dragPoint.x),delta=Math.atan2(Math.sin(rawAngle-view.homeAngle),Math.cos(rawAngle-view.homeAngle));view.baseAngle=view.homeAngle+clamp(delta,-.22,.22);view.baseRadius=clamp(Math.hypot(dragPoint.x,dragPoint.z),2.25,3.18);updateCandleTransform(view);setHint(`<strong>Kerzenfuß verschoben:</strong> Neigung zur Mitte ${Math.round(view.tilt*180/Math.PI)}° · Radius ${(view.baseRadius * .1).toFixed(2)} m.`);
-    }
+    function updateBaseFromPointer(event,view){setRaycaster(event);if(!raycaster.ray.intersectPlane(dragPlane,dragPoint))return;const rawAngle=Math.atan2(dragPoint.z,dragPoint.x),delta=Math.atan2(Math.sin(rawAngle-view.homeAngle),Math.cos(rawAngle-view.homeAngle));view.baseAngle=view.homeAngle+clamp(delta,-.22,.22);view.baseRadius=clamp(Math.hypot(dragPoint.x,dragPoint.z),2.25,3.18);updateCandleTransform(view);setHint(`<strong>Kerzenfuß verschoben:</strong> Neigung zur Mitte ${Math.round(view.tilt*180/Math.PI)}° · Radius ${(view.baseRadius*.1).toFixed(2)} m.`);}
+    function validStackTarget(view,hit){return view&&!view.stackedOn&&!view.stackedView&&!view.fallen&&localHit(view,hit).local.y>view.simulation.height*.55;}
     function onPointerMove(event){
       if(activePointer===event.pointerId){
         const hit=pick(event);
         if(currentTool==='finger'&&fingerCandle){if(hit&&hit.object.userData.candle===fingerCandle){applyFingerAtHit(fingerCandle,hit,true);placeFinger(hit,true);}}
         else if(currentTool==='lighter'){
-          const view=hit&&hit.object.userData.candle;
-          if(view){if(lighterCandle&&lighterCandle!==view)lighterCandle.lighterAim=null;lighterCandle=view;view.lighterAim=makeLighterAim(view,hit);selectedCandle=candles.indexOf(view);placeLighter(hit,true);setHint(view.lighterAim.wick?'<strong>Docht wird erhitzt …</strong> Gedrückt halten, bis genug Wachs geschmolzen ist.':'<strong>Wachs lokal erhitzt:</strong> Der Überzug weicht auf; bei längerem Halten entsteht eine kleine Mulde.');}
+          const view=hit&&hit.object.userData.candle;if(view){if(lighterCandle&&lighterCandle!==view)lighterCandle.lighterAim=null;lighterCandle=view;view.lighterAim=makeLighterAim(view,hit);selectedCandle=candles.indexOf(view);placeLighter(hit,true);setHint(view.lighterAim.wick?'<strong>Docht wird erhitzt …</strong> Gedrückt halten, bis genug Wachs geschmolzen ist.':'<strong>Wachs lokal erhitzt:</strong> Kern und roter Mantel weichen bei unterschiedlichen Temperaturen.');}
           else if(lighterCandle){lighterCandle.lighterAim=null;lighterGroup.visible=false;}
         }else if(currentTool==='base'&&baseCandle)updateBaseFromPointer(event,baseCandle);return;
       }
       hoveredHit=pick(event);
-      if(currentTool==='finger'){placeFinger(hoveredHit,false);lighterGroup.visible=false;baseMarker.visible=false;canvas.style.cursor=hoveredHit?'none':'grab';}
-      else if(currentTool==='lighter'){placeLighter(hoveredHit,false);fingerGroup.visible=false;baseMarker.visible=false;canvas.style.cursor=hoveredHit?'crosshair':'grab';}
-      else{
-        fingerGroup.visible=false;lighterGroup.visible=false;const view=hoveredHit&&hoveredHit.object.userData.candle,nearBase=view&&localHit(view,hoveredHit).local.y<.42;baseMarker.visible=Boolean(nearBase);
-        if(nearBase){baseMarker.position.copy(view.group.position);baseMarker.position.y+=.012;canvas.style.cursor='move';}else canvas.style.cursor='grab';
+      if(currentTool==='finger'){placeFinger(hoveredHit,false);lighterGroup.visible=false;baseMarker.visible=false;stackMarker.visible=false;canvas.style.cursor=hoveredHit?'none':'grab';}
+      else if(currentTool==='lighter'){placeLighter(hoveredHit,false);fingerGroup.visible=false;baseMarker.visible=false;stackMarker.visible=false;canvas.style.cursor=hoveredHit?'crosshair':'grab';}
+      else if(currentTool==='base'){
+        fingerGroup.visible=false;lighterGroup.visible=false;stackMarker.visible=false;const view=hoveredHit&&hoveredHit.object.userData.candle,nearBase=view&&!view.stackedOn&&localHit(view,hoveredHit).local.y<.42;baseMarker.visible=Boolean(nearBase);if(nearBase){baseMarker.position.copy(view.group.position);baseMarker.position.y+=.012;canvas.style.cursor='move';}else canvas.style.cursor='grab';
+      }else{
+        fingerGroup.visible=false;lighterGroup.visible=false;baseMarker.visible=false;const view=hoveredHit&&hoveredHit.object.userData.candle,valid=view&&validStackTarget(view,hoveredHit);stackMarker.visible=Boolean(valid);
+        if(valid){markerPosition.set(0,view.simulation.shellHeight+.02,0);view.group.localToWorld(markerPosition);stackMarker.position.copy(markerPosition);canvas.style.cursor='copy';}else canvas.style.cursor='grab';
       }
     }
     function onPointerDown(event){
       if(event.button!==0||activePointer!==null)return;const hit=pick(event);if(!hit)return;const view=hit.object.userData.candle;if(!view)return;selectedCandle=candles.indexOf(view);updateUI();
+      if(currentTool==='stack'){
+        if(validStackTarget(view,hit))stackCandle(view);else setHint('<strong>Oben auf eine freie Kerze klicken:</strong> Pro Kerze ist ein Aufsatz möglich.');event.preventDefault();event.stopImmediatePropagation();return;
+      }
       if(currentTool==='base'){
+        if(view.stackedOn){setHint('<strong>Aufsatz erkannt:</strong> Zum Verschieben eine der ursprünglichen Kerzen am Fuß greifen.');return;}
         if(localHit(view,hit).local.y>.42){setHint('<strong>Weiter unten greifen:</strong> Der Fuß-Werkzeug wirkt nur im unteren Kerzenbereich.');return;}
         activePointer=event.pointerId;baseCandle=view;controls.enabled=false;canvas.setPointerCapture(event.pointerId);baseMarker.visible=true;baseMarker.position.copy(view.group.position);baseMarker.position.y+=.012;event.preventDefault();event.stopImmediatePropagation();return;
       }
-      if(currentTool==='finger'){
-        activePointer=event.pointerId;fingerCandle=view;controls.enabled=false;canvas.setPointerCapture(event.pointerId);applyFingerAtHit(view,hit,false);placeFinger(hit,true);event.preventDefault();event.stopImmediatePropagation();return;
-      }
-      activePointer=event.pointerId;lighterCandle=view;view.lighterAim=makeLighterAim(view,hit);controls.enabled=false;canvas.setPointerCapture(event.pointerId);placeLighter(hit,true);
-      setHint(view.lighterAim.wick?'<strong>Docht wird erhitzt …</strong> Gedrückt halten, bis Wachs schmilzt und der Docht zündet.':'<strong>Wachs lokal erhitzt …</strong> Gedrückt halten, um den Überzug aufzuweichen und eine kleine Mulde zu formen.');event.preventDefault();event.stopImmediatePropagation();
+      if(currentTool==='finger'){activePointer=event.pointerId;fingerCandle=view;controls.enabled=false;canvas.setPointerCapture(event.pointerId);applyFingerAtHit(view,hit,false);placeFinger(hit,true);event.preventDefault();event.stopImmediatePropagation();return;}
+      activePointer=event.pointerId;lighterCandle=view;view.lighterAim=makeLighterAim(view,hit);controls.enabled=false;canvas.setPointerCapture(event.pointerId);placeLighter(hit,true);setHint(view.lighterAim.wick?'<strong>Docht wird erhitzt …</strong> Gedrückt halten, bis Wachs schmilzt und der Docht zündet.':'<strong>Wachs lokal erhitzt …</strong> Gedrückt halten, um Kern oder Mantel zu verformen.');event.preventDefault();event.stopImmediatePropagation();
     }
-    function onPointerUp(event){
-      if(activePointer!==event.pointerId)return;activePointer=null;fingerCandle=null;if(lighterCandle)lighterCandle.lighterAim=null;lighterCandle=null;baseCandle=null;controls.enabled=true;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);fingerGroup.visible=false;baseMarker.visible=false;lighterFlame.group.visible=false;lighterFlame.light.intensity=0;event.preventDefault();event.stopImmediatePropagation();
-    }
-    canvas.addEventListener('pointermove',onPointerMove);canvas.addEventListener('pointerdown',onPointerDown,{capture:true});canvas.addEventListener('pointerup',onPointerUp,{capture:true});canvas.addEventListener('pointercancel',onPointerUp,{capture:true});
-    canvas.addEventListener('pointerleave',()=>{if(activePointer===null){hoveredHit=null;fingerGroup.visible=false;lighterGroup.visible=false;baseMarker.visible=false;}});canvas.addEventListener('contextmenu',event=>event.preventDefault());
-    window.addEventListener('keydown',event=>{
-      if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement||helpDialog.open)return;const key=event.key.toLowerCase();if(key==='f')setTool('finger');if(key==='l')setTool('lighter');if(key==='b')setTool('base');if(event.code==='Space'){event.preventDefault();cycleSpeed();}
-    });
-    window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setSize(window.innerWidth,window.innerHeight);});
-    document.addEventListener('visibilitychange',()=>{lastTime=performance.now();accumulator=0;});
+    function onPointerUp(event){if(activePointer!==event.pointerId)return;activePointer=null;fingerCandle=null;if(lighterCandle)lighterCandle.lighterAim=null;lighterCandle=null;baseCandle=null;controls.enabled=true;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);fingerGroup.visible=false;baseMarker.visible=false;lighterFlame.group.visible=false;lighterFlame.light.intensity=0;event.preventDefault();event.stopImmediatePropagation();}
+    canvas.addEventListener('pointermove',onPointerMove);canvas.addEventListener('pointerdown',onPointerDown,{capture:true});canvas.addEventListener('pointerup',onPointerUp,{capture:true});canvas.addEventListener('pointercancel',onPointerUp,{capture:true});canvas.addEventListener('pointerleave',()=>{if(activePointer===null){hoveredHit=null;fingerGroup.visible=false;lighterGroup.visible=false;baseMarker.visible=false;stackMarker.visible=false;}});canvas.addEventListener('contextmenu',event=>event.preventDefault());
+    window.addEventListener('keydown',event=>{if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement||helpDialog.open)return;const key=event.key.toLowerCase();if(key==='f')setTool('finger');if(key==='l')setTool('lighter');if(key==='b')setTool('base');if(key==='s')setTool('stack');if(event.code==='Space'){event.preventDefault();cycleSpeed();}});
+    window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setSize(window.innerWidth,window.innerHeight);});document.addEventListener('visibilitychange',()=>{lastTime=performance.now();accumulator=0;});
 
+    const flameWorldA=new THREE.Vector3(),flameWorldB=new THREE.Vector3();
+    function updateLocalGravity(view){view.group.getWorldQuaternion(view.gravityQuaternion).invert();view.localGravity.set(0,-1,0).applyQuaternion(view.gravityQuaternion);}
+    function updateFireSpread(){
+      candles.forEach(candle=>{candle.externalFlame=0;candle.group.updateWorldMatrix(true,false);});
+      for(const source of candles){
+        if(!source.simulation.lit&&!source.simulation.dualBurn)continue;const sources=[source.flame.group];if(source.simulation.dualBurn)sources.push(source.midFlame.group);
+        for(const target of candles){
+          if(target===source||target.simulation.lit||target.simulation.dualBurn)continue;const targets=[target.pickTarget];if(target.simulation.midWickExposure>.2)targets.push(target.midPickTarget);let best=0;
+          for(const sourceFlame of sources)for(const targetWick of targets){sourceFlame.getWorldPosition(flameWorldA);targetWick.getWorldPosition(flameWorldB);const distance=flameWorldA.distanceTo(flameWorldB),intensity=clamp(1-distance/.62,0,1);best=Math.max(best,intensity);}
+          target.externalFlame=Math.max(target.externalFlame,best);
+        }
+      }
+    }
     buildCandles(4);let lastTime=performance.now(),accumulator=0,uiClock=0,firstFrame=true;
     function animate(now){
       requestAnimationFrame(animate);const realDt=Math.min(Math.max((now-lastTime)/1000,0),.05);lastTime=now;const speed=speeds[speedIndex];accumulator+=realDt*speed;let steps=0;
-      while(accumulator>=FIXED_DT&&steps<240){updateEnvironment(FIXED_DT);candles.forEach(candle=>candle.simulation.step(FIXED_DT,lighterCandle===candle?candle.lighterAim:null,environment));accumulator-=FIXED_DT;steps++;}if(steps>=240)accumulator=0;
+      candles.forEach(updateLocalGravity);
+      while(accumulator>=FIXED_DT&&steps<900){updateEnvironment(FIXED_DT);updateFireSpread();candles.forEach(candle=>candle.simulation.step(FIXED_DT,lighterCandle===candle?candle.lighterAim:null,environment,candle.localGravity,candle.externalFlame));candles.forEach(candle=>{if(candle.stackedOn)updateStackPhysics(candle,FIXED_DT);});accumulator-=FIXED_DT;steps++;}if(steps>=900)accumulator=0;
       candles.forEach(candle=>{
-        while(candle.simulation.events.length){const event=candle.simulation.events.shift();if(event==='ignited')setHint(`<strong>Kerze ${candle.index+1} brennt:</strong> Der Docht ist gezündet und flüssiges Wachs wird nachgeführt.`);if(event==='extinguished')setHint(`<strong>Kerze ${candle.index+1} erloschen:</strong> Docht, Wachsvorrat oder Wind beenden die Flamme.`);}
-        candle.update(now/1000,realDt,speed);
+        while(candle.simulation.events.length){const event=candle.simulation.events.shift();if(event==='spread-ignited')setHint(`<strong>Feuer übergesprungen:</strong> Eine benachbarte Flamme hat Kerze ${candle.index+1} gezündet.`);if(event==='mid-ignited')setHint(`<strong>Mitteldocht entzündet:</strong> Zwei Brandfronten öffnen den Kerzenkörper in beide Richtungen.`);if(event==='ignited')setHint(`<strong>Kerze ${candle.index+1} brennt:</strong> Der Docht ist gezündet und flüssiges Wachs wird nachgeführt.`);if(event==='extinguished')setHint(`<strong>Kerze ${candle.index+1} erloschen:</strong> Docht, Wachsvorrat oder Wind beenden die Flamme.`);}
+        if(candle.stackedOn){if(candle.attached)updateStackTransform(candle);}else updateCandleTransform(candle);candle.update(now/1000,realDt,speed);
       });
       lighterFlame.uniforms.uTime.value=now/1000;lighterFlame.uniforms.uStrength.value=lighterCandle&&lighterCandle.lighterAim?1:0;controls.update();renderer.render(scene,camera);uiClock+=realDt;if(uiClock>.1){updateUI();uiClock=0;}
       if(firstFrame){firstFrame=false;window.__wreathReady=true;const loading=document.getElementById('loading');loading.classList.add('done');setTimeout(()=>loading.remove(),500);}
     }
-    window.__ADVENT_WREATH__={get simulations(){return candles.map(candle=>candle.simulation);},get environment(){return environment;},setTool,cycleSpeed,get speed(){return speeds[speedIndex];}};
+    window.__ADVENT_WREATH__={get simulations(){return candles.map(candle=>candle.simulation);},get views(){return candles;},get environment(){return environment;},setTool,cycleSpeed,stackCandle,advanceStack,updateFireSpread,updateLocalGravity,get speed(){return speeds[speedIndex];}};
     requestAnimationFrame(animate);
   </script>
 </body>
