@@ -60,7 +60,7 @@
     <h3>Roter Mantel</h3><p>Der rote Mantel ist ein eigenes, leicht transmissives Material mit Schmelzbereich <strong>76–94 °C</strong> und Zersetzung ab etwa <strong>340 °C</strong>. Er bildet anfangs eine fast geschlossene Kappe bis zum Docht. Der weiße Kern schmilzt bereits bei <strong>48–62 °C</strong> und sinkt tiefer. Der Mantel bleibt als nach innen gewölbte Schale stehen, solange seine Nähe zur Flamme und seine Temperatur das erlaubt. Transmission und ein rotes inneres Licht lassen ihn warm durchscheinen.</p>
     <h3>Tragstruktur & Aufsetzen</h3><p>Die Gitterstruktur über die gesamte Höhe berechnet aus Position und Menge des Restwachses eine Tragefähigkeit. Fehlendes Material und asymmetrische Reste erzeugen ein lastabhängiges Biegemoment; ein aufgesetzter Körper erhöht die Last. Versagt eine mittlere Schicht, bildet sich dort ein <strong>lokales Gelenk</strong> und nur das Oberteil knickt ab. Der untere Teil bleibt stehen; vollständig umfallen darf die Kerze erst bei Versagen des Fußes.</p><p>Mit <strong>Aufsetzen</strong> oben auf eine freie Kerze klicken. Heißes Wachs ab etwa 50–88 °C bildet eine wachsende Haftbindung. Kühlt sie unter die Haftschwelle oder kippt die tragende Kerze zu stark, löst sich der Aufsatz, fällt seitlich um und bleibt liegen.</p>
     <h3>Aufsetzen & Sauerstoff</h3><p>Aufsätze werden ohne Metallhalter direkt auf das Wachs gesetzt. Eine brennende untere Kerze besitzt eine Sauerstoffreserve: Ihre Flamme wird beim Abdecken schwächer und erlischt erst nach etwa 40–45 simulierten Sekunden, nicht sofort.</p>
-    <h3>Flammenkontakt & Saumabstand</h3><p>NIST misst bei 21 mm Durchmesser nur 1–2 mm zwischen Flammenbasis und fester Oberkante, nicht pauschal 1 cm. Davon ausgehend skaliert das Modell den Saumabstand über dem Reservoir mit Durchmesser, Flammentemperatur, Manteltemperatur und Strahlung auf etwa 0,8–10 mm; das ist eine Näherung, kein universeller Messwert. Mehr Wärme und Strahlung verkleinern den Restabstand. Nur bei Flammenkontakt und ausreichender Manteltemperatur schmilzt oder sublimiert überstehender roter Wachs bis zum Ziel zurück.</p>
+    <h3>Roter Mantel über dem Reservoir</h3><p>Der rote Saum bleibt <strong>über der weißen Oberkante</strong> stehen, nicht darunter. Der bisherige weiße Vorsprung wird als roter Überstand gespiegelt; Material, Flammentemperatur und Strahlung begrenzen das Zurück schmelzen. Gemessener Flammen-Saum-Kontakt und ausreichende Manteltemperatur bleiben Voraussetzung.</p><h3>Schräglage & Reservoirabfluss</h3><p>Die Flüssigkeitsoberfläche bleibt welt waagerecht statt mit der Kerze mitzukippen. Reicht das geschmolzene Reservoir bei Schräglage über die tiefste Kante, läuft Wachs dort ohne zusätzliches Fingerloch ab und tropft in Weltrichtung nach unten. Dieser Wachsverlust verringert die Resthöhe zusätzlich zum normalen Abbrand.</p>
     <h3>Flammenkontakt am Mantel</h3><p>Der rote Mantel wird nicht allein durch eine allgemeine Temperatur oder die weiße Schmelzpfanne geöffnet. Gemessen wird der Abstand zwischen der Mitte des Flammenscheins und dem Saum. Erst bei tatsächlicher Nähe beziehungsweise Berührung werden Mantelwärme, Öffnung und Abbrand freigegeben.</p>
     <h3>Reservoir & Ausfluss</h3><p>Der Finger erzeugt nur mechanische Schäden und keine Schmelze. Flüssiges Wachs entsteht durch Docht- oder Flammenwärme. Ein Loch tropft nur, wenn ein durchgehend geschmolzener Pfad vom Reservoir zu dieser Öffnung besteht und die Öffnung am Reservoirrand liegt.</p>
     <h3>Erstarrung & Auflage</h3><p>Tropfen kühlen während des Fließens ab, werden zäh und haften bei Erreichen des Erstarrungsbereichs. Folgetropfen gleiten über feste Tropfen und können mit ihnen zu größeren Formationen verschmelzen. Umgekippte Kerzen erhalten keinen festen 90°-Winkel, sondern einen Ruhewinkel aus Reststruktur und benachbarten Kontaktstellen.</p>
@@ -104,7 +104,7 @@
         }
         this.height=CANDLE_HEIGHT;this.shellHeight=CANDLE_HEIGHT;this.shellInnerRadius=.025;this.shellCurl=.025;this.shellTemperature=AMBIENT;this.shellVapor=0;this.shellContact=0;this.lighterShellContact=0;
         this.wickTemperature=AMBIENT;this.topTemperature=AMBIENT;this.topMelt=0;this.topVapor=0;this.flameTemperature=AMBIENT;
-        this.poolRadius=0;this.poolDepth=0;this.lit=false;this.flame=0;this.ignitionTimer=0;this.dryTimer=0;this.windTimer=0;this.rimAccumulator=0;
+        this.poolRadius=0;this.poolDepth=0;this.lit=false;this.flame=0;this.ignitionTimer=0;this.dryTimer=0;this.windTimer=0;this.rimAccumulator=0;this.drainAccumulator=0;this.drainRate=0;this.drainAngle=0;this.drained=0;this.drainActive=false;this.tilt=0;
         this.rimHealth=1;this.collapse=0;this.wickChar=0;this.burned=0;this.vaporLoss=0;this.puddle=0;this.time=0;this.burnRateOverride=0;
         this.supportIntegrity=1;this.supportBias=0;this.bucklingAngle=0;this.bucklingVelocity=0;this.bucklingDirection=this.random()*TAU;this.hingeAngle=0;this.hingeVelocity=0;this.hingeRestAngle=Math.PI/2;this.hingeDirection=this.bucklingDirection;this.baseFailureActive=false;this.externalLoad=0;
         this.midWickExposure=0;this.midWickZ=this.height*.5;this.midWickTemperature=AMBIENT;this.midWickTimer=0;this.midWickLit=false;this.dualBurn=false;this.dualFlame=0;this.dualCenter=this.height*.5;this.dualSpread=0;this.lowerFront=0;this.upperFront=this.height;this.dualDripAccumulator=0;
@@ -195,6 +195,18 @@
           if(drip.life<=0||drip.y<=.025||radial>CANDLE_RADIUS*2.4){if(drip.y<=.025)this.collectDrip(drip);this.drips.splice(index,1);}
         }
       }
+      stopDrainage(){this.drainRate=0;this.drainAccumulator=0;this.drainActive=false;}
+      updateReservoirDrainage(dt,gravity){
+        const length=Math.hypot(gravity.x,gravity.y,gravity.z);
+        if(length<.0001||this.poolRadius<=.02||this.topMelt<=.04||(!this.lit&&this.topTemperature<=LIQUIDUS)){this.tilt=0;this.stopDrainage();return;}
+        const gx=gravity.x/length,gy=gravity.y/length,gz=gravity.z/length,tilt=Math.acos(clamp(-gy,-1,1)),radialGravity=Math.hypot(gx,gz);this.tilt=tilt;this.drainAngle=Math.atan2(gz,gx);
+        const head=this.poolRadius*Math.tan(Math.min(tilt,Math.PI/2-.0001))-this.poolDepth;
+        if(radialGravity<.04||head<=0){this.stopDrainage();return;}
+        const rate=clamp(head*.35,0,.025)*clamp(this.poolRadius/CANDLE_RADIUS,.2,1),drained=Math.min(this.height,rate*dt);if(drained<=0){this.stopDrainage();return;}
+        if(!this.drainActive){this.drainActive=true;this.events.push('draining');}
+        this.drainRate=rate;this.height-=drained;this.burned+=drained;this.drained+=drained;this.poolDepth=Math.max(0,this.poolDepth-drained*.35);this.poolRadius=Math.max(0,this.poolRadius-drained*.08);
+        this.drainAccumulator+=dt*Math.min(30,4+rate*500);while(this.drainAccumulator>=1&&this.drips.length<64){this.spawnDrip(this.drainAngle,this.height-.02,1);this.drainAccumulator-=1;}if(this.drips.length>=64)this.drainAccumulator=0;
+      }
       updateShell(dt,lighter,environment){
         const windSpeed=environment?environment.windSpeed:0,contact=Math.max(this.shellContact||0,this.lighterShellContact||0),previousShellHeight=this.shellHeight;let heat=0;
         if(this.lit)heat+=32*this.flame*(this.flameTemperature/1400)*(this.shellContact||0);
@@ -203,7 +215,7 @@
         const kelvin=this.shellTemperature+273.15,ambientKelvin=AMBIENT+273.15;
         this.shellTemperature+=dt*(heat-(this.shellTemperature-AMBIENT)*(.16+windSpeed*.025)-.00000000008*(kelvin**4-ambientKelvin**4));this.shellTemperature=clamp(this.shellTemperature,AMBIENT,600);
         const shellMelt=smoothstep(COATING_SOLIDUS,COATING_LIQUIDUS,this.shellTemperature);this.shellVapor=smoothstep(280,COATING_VAPOR_TEMPERATURE,this.shellTemperature);
-        const reservoirHeight=this.height-this.poolDepth,minimumHeight=Math.min(CANDLE_HEIGHT,reservoirHeight+.005),targetHeight=Math.min(CANDLE_HEIGHT,reservoirHeight+this.shellStandoff());
+        const minimumHeight=Math.min(CANDLE_HEIGHT,this.height+.005),targetHeight=this.shellTargetHeight();
         if(shellMelt>0&&contact>0){
           this.shellInnerRadius+=dt*this.rateScale()*shellMelt*(.004+.012*this.flame)*(.35+.65*contact);
           const consumption=dt*this.rateScale()*shellMelt*(.00008+.00065*this.shellVapor)*(.25+.75*contact),available=Math.max(0,this.shellHeight-targetHeight);
@@ -212,7 +224,7 @@
         const poolOpening=contact>0?this.poolRadius*.72:0;this.shellInnerRadius=clamp(Math.max(this.shellInnerRadius,poolOpening),.02,CANDLE_RADIUS*.84);
         if(contact>0&&shellMelt>0&&this.shellHeight>targetHeight){const excess=this.shellHeight-targetHeight,meltBack=Math.min(excess,dt*(this.rateScale()*.002+excess*1.5)*contact);this.shellHeight=Math.max(targetHeight,this.shellHeight-meltBack);}
         this.shellHeight=Math.min(previousShellHeight,clamp(Math.max(minimumHeight,this.shellHeight),0,CANDLE_HEIGHT));
-        const overhang=Math.max(0,this.shellHeight-reservoirHeight);this.shellCurl=clamp(.025+overhang*.75+shellMelt*.02,.02,.16);
+        const overhang=Math.max(0,this.shellHeight-this.height);this.shellCurl=clamp(.025+overhang*.75+shellMelt*.02,.02,.16);
       }
       updateMidWick(dt,lighter,externalFlame){
         const topLayer=this.getTopLayer();let bestDamage=0,bestLayer=-1;
@@ -332,26 +344,27 @@
           const rate=this.burnRateUnitsPerSecond()*this.flame*(.7+.3*this.topMelt)*(1+this.collapse*.65+this.topVapor*.8+windSpeed*.018),consumed=Math.min(this.height,rate*dt);
           this.height-=consumed;this.burned+=consumed;this.vaporLoss+=consumed*this.topVapor;this.wickChar=Math.min(1,this.wickChar+dt*this.rateScale()*.0012*this.flame);
         }
-        this.updateShell(dt,lighter,environment);this.updateMidWick(dt,lighter,externalFlame);
+        this.updateShell(dt,lighter,environment);this.updateMidWick(dt,lighter,externalFlame);this.updateReservoirDrainage(dt,gravity);
         for(const leak of this.leaks){
           leak.connected=this.leakConnection(leak,lighter);if(!leak.connected){leak.accumulator=0;continue;}
           if(leak.z>this.height/CANDLE_HEIGHT)continue;const temperature=this.surface(this.temperature,leak.angle,leak.z),melt=smoothstep(SOLIDUS,LIQUIDUS,temperature),flow=leak.strength*melt*clamp((temperature-SOLIDUS)/25,0,1);
           leak.accumulator+=dt*flow*3;while(leak.accumulator>=1){this.spawnDrip(leak.angle,leak.z*CANDLE_HEIGHT,leak.strength);leak.accumulator-=1;}
         }
-        if(this.lit&&this.poolRadius>CANDLE_RADIUS*.78){this.rimAccumulator+=dt*this.flame*(this.poolRadius/CANDLE_RADIUS-.78)*1.8;while(this.rimAccumulator>=1){this.spawnDrip(this.random()*TAU,this.height-.025,.75);this.rimAccumulator-=1;}}else this.rimAccumulator=0;
+        if(!this.drainActive&&this.lit&&this.poolRadius>CANDLE_RADIUS*.78){this.rimAccumulator+=dt*this.flame*(this.poolRadius/CANDLE_RADIUS-.78)*1.8;while(this.rimAccumulator>=1){this.spawnDrip(this.random()*TAU,this.height-.025,.75);this.rimAccumulator-=1;}}else this.rimAccumulator=0;
         this.updateDrips(dt,gravity,windSpeed);
         this.updateStructure(dt);
       }
+      shellTargetHeight(){const standoff=this.shellStandoff(),overhang=Math.max(standoff,this.poolDepth-standoff);return Math.min(CANDLE_HEIGHT,this.height+overhang);}
       shellStandoff(){const diameter=clamp(this.diameterMm||42,22,72),diameterFactor=Math.pow(diameter/21,1.5),thermalFactor=clamp(1-(this.flameTemperature-1200)/2500-(this.shellTemperature-85)/400,.55,1.8),radiationFactor=1-.17*clamp((this.flameTemperature-800)/600,0,1);return clamp(.017*diameterFactor*thermalFactor*radiationFactor,.008,.1);}
-      shellStandoffMillimeters(){return this.shellStandoff()*100;}
+      shellStandoffMillimeters(){return Math.max(0,(this.shellTargetHeight()-this.height)*100);}
       burnRateUnitsPerSecond(){if(this.burnRateOverride>0)return this.burnRateOverride;const diameter=clamp(this.diameterMm||42,22,72),centimetersPerHour=2.2*Math.pow(22/diameter,1.5);return centimetersPerHour/36000;}
       rateScale(){return this.burnRateUnitsPerSecond()/.0026;}
       diameterScale(){return(this.diameterMm||42)/72;}
       estimatedHours(){return CANDLE_HEIGHT/this.burnRateUnitsPerSecond()/3600;}
       get wallMillimeters(){return Math.max(0,(CANDLE_RADIUS-this.poolRadius)*100*this.diameterScale());}
-      get overhangMillimeters(){return Math.max(0,(this.shellHeight-(this.height-this.poolDepth))*100);}
+      get overhangMillimeters(){return Math.max(0,(this.shellHeight-this.height)*100);}
       get coatingPercent(){let sum=0;const topLayer=this.getShellLayer();for(let layer=0;layer<=topLayer;layer++)for(let sector=0;sector<SECTORS;sector++)sum+=this.coating[gridIndex(layer,RADIAL-1,sector)];return clamp(sum/(SECTORS*(topLayer+1))/this.initialCoating*100,0,100);}
-      get stateLabel(){if(this.height<=.045)return'abgebrannt';if(this.hingeActive)return'abgeknickt';if(this.dualBurn)return'zweiseitig';if(this.lit)return'brennt';if(this.wickTemperature>80||this.topTemperature>SOLIDUS)return'Wachs schmilzt';return'bereit';}
+      get stateLabel(){if(this.height<=.045)return'abgebrannt';if(this.drainActive)return'Wachs fließt ab';if(this.hingeActive)return'abgeknickt';if(this.dualBurn)return'zweiseitig';if(this.lit)return'brennt';if(this.wickTemperature>80||this.topTemperature>SOLIDUS)return'Wachs schmilzt';return'bereit';}
     }
 
     const SIDE_ROWS=28,SIDE_COLS=64,TOP_RINGS=8,CANDLE_BASE_Y=.86;
@@ -437,7 +450,7 @@
         this.simulation=simulation;this.index=index;this.group=new THREE.Group();this.geometryClock=1;this.dummy=new THREE.Object3D();
         this.parentQuaternion=new THREE.Quaternion();this.desiredQuaternion=new THREE.Quaternion();this.windDirection=new THREE.Vector3();this.up=new THREE.Vector3(0,1,0);this.lighterAim=null;
         this.stackedOn=null;this.stackedView=null;this.attached=false;this.fallen=false;this.fallAngle=0;this.fallVelocity=0;this.fallDirection=0;this.bondStrength=0;this.bondTimer=0;this.stackYaw=0;
-        this.topBendX=0;this.topBendZ=0;this.localGravity=new THREE.Vector3(0,-1,0);this.gravityQuaternion=new THREE.Quaternion();this.gravityMatrix=new THREE.Matrix4();this.dripWorld=new THREE.Vector3();this.dripDirection=new THREE.Vector3();this.dripColor=new THREE.Color();this.rimPoints=Array.from({length:8},()=>new THREE.Vector3());this.flameCenter=new THREE.Vector3();this.hingeVector=new THREE.Vector3();this.hingeInverseVector=new THREE.Vector3();this.hingePivot=new THREE.Vector3();this.hingeAxis=new THREE.Vector3();this.hingeQuaternion=new THREE.Quaternion();this.wickBaseQuaternion=new THREE.Quaternion();this.wickEuler=new THREE.Euler();this.wickTip=new THREE.Vector3();this.topBendY=0;this.shellTopY=0;this.externalFlame=0;
+        this.topBendX=0;this.topBendZ=0;this.localGravity=new THREE.Vector3(0,-1,0);this.gravityQuaternion=new THREE.Quaternion();this.gravityMatrix=new THREE.Matrix4();this.gravityHingeMatrix=new THREE.Matrix4();this.dripWorld=new THREE.Vector3();this.dripDirection=new THREE.Vector3();this.dripColor=new THREE.Color();this.rimPoints=Array.from({length:8},()=>new THREE.Vector3());this.flameCenter=new THREE.Vector3();this.hingeVector=new THREE.Vector3();this.hingeInverseVector=new THREE.Vector3();this.hingePivot=new THREE.Vector3();this.hingeAxis=new THREE.Vector3();this.hingeQuaternion=new THREE.Quaternion();this.wickBaseQuaternion=new THREE.Quaternion();this.wickEuler=new THREE.Euler();this.wickTip=new THREE.Vector3();this.topBendY=0;this.shellTopY=0;this.externalFlame=0;
         const coreTexture=createWaxTexture(false,100+index),coatingTexture=createWaxTexture(true,200+index),color=candleColors[index%candleColors.length];
         this.coreMaterial=new THREE.MeshPhysicalMaterial({color:0xf4efe2,map:coreTexture,bumpMap:coreTexture,bumpScale:.018,roughness:.72,metalness:0,side:THREE.DoubleSide,emissive:0x000000,transmission:.16,thickness:.32,ior:1.46,attenuationColor:new THREE.Color(0xffe3b0),attenuationDistance:.6});
         this.sideMaterial=new THREE.MeshPhysicalMaterial({color,map:coatingTexture,bumpMap:coatingTexture,bumpScale:.0035,roughness:.3,metalness:.02,side:THREE.DoubleSide,emissive:0x000000,transmission:.34,thickness:.1,ior:1.47,attenuationColor:new THREE.Color(0xff1628),attenuationDistance:.22});
@@ -481,13 +494,13 @@
       }
       updateSideIndices(side,visibleCount){side.geometry.setIndex(new THREE.BufferAttribute(side.visible.slice(0,visibleCount),1));side.geometry.computeVertexNormals();side.geometry.computeBoundingSphere();}
       transformHinge(x,y,z){
-        const simulation=this.simulation;if(!simulation.hingeActive)return this.hingeVector.set(x,y,z);
-        const pivotY=simulation.hingeLayer/(LAYERS-1)*CANDLE_HEIGHT,amount=smoothstep(pivotY-.06,pivotY+.06,y);this.hingeAmount=amount;if(amount<=0)return this.hingeVector.set(x,y,z);
+        const simulation=this.simulation;if(!simulation.hingeActive){this.hingeQuaternion.identity();return this.hingeVector.set(x,y,z);}
+        const pivotY=simulation.hingeLayer/(LAYERS-1)*CANDLE_HEIGHT,amount=smoothstep(pivotY-.06,pivotY+.06,y);this.hingeAmount=amount;if(amount<=0){this.hingeQuaternion.identity();return this.hingeVector.set(x,y,z);}
         const direction=simulation.hingeDirection-(this.baseAngle||0);this.hingePivot.set(0,pivotY,0);this.hingeAxis.set(Math.sin(direction),0,-Math.cos(direction));this.hingeQuaternion.setFromAxisAngle(this.hingeAxis,simulation.hingeAngle*amount);
         return this.hingeVector.set(x,y-pivotY,z).applyQuaternion(this.hingeQuaternion).add(this.hingePivot);
       }
       untransformHinge(x,y,z){
-        const simulation=this.simulation;if(!simulation.hingeActive)return this.hingeVector.set(x,y,z);
+        const simulation=this.simulation;if(!simulation.hingeActive){this.hingeQuaternion.identity();return this.hingeVector.set(x,y,z);}
         const pivotY=simulation.hingeLayer/(LAYERS-1)*CANDLE_HEIGHT,direction=simulation.hingeDirection-(this.baseAngle||0),point=this.hingeInverseVector.set(x,y,z);this.hingePivot.set(0,pivotY,0);this.hingeAxis.set(Math.sin(direction),0,-Math.cos(direction));let originalY=y;
         for(let iteration=0;iteration<8;iteration++){const amount=smoothstep(pivotY-.06,pivotY+.06,originalY);this.hingeQuaternion.setFromAxisAngle(this.hingeAxis,-simulation.hingeAngle*amount);const candidate=this.hingeVector.copy(point).sub(this.hingePivot).applyQuaternion(this.hingeQuaternion).add(this.hingePivot);originalY=lerp(originalY,candidate.y,.7);}
         const amount=smoothstep(pivotY-.06,pivotY+.06,originalY);this.hingeQuaternion.setFromAxisAngle(this.hingeAxis,-simulation.hingeAngle*amount);return this.hingeVector.copy(point).sub(this.hingePivot).applyQuaternion(this.hingeQuaternion).add(this.hingePivot);
@@ -529,7 +542,7 @@
         this.topCoatingGeometry.attributes.position.needsUpdate=true;this.topCoatingGeometry.computeVertexNormals();this.topCoatingGeometry.computeBoundingSphere();
         const hasCandle=simulation.height>.025,hasShell=simulation.shellHeight>.025;this.coreMesh.visible=hasCandle;this.sideMesh.visible=hasShell;this.topMesh.visible=hasCandle;this.topCoatingMesh.visible=hasShell;
         const hasPool=hasCandle&&simulation.poolRadius>.008&&simulation.topMelt>.025;this.pool.visible=hasPool;this.innerWall.visible=hasPool&&simulation.poolDepth>.006;
-        if(hasPool){const poolPoint=this.transformHinge(0,simulation.height-simulation.poolDepth+.009,0);this.pool.position.copy(poolPoint);this.pool.quaternion.copy(this.hingeQuaternion).multiply(this.poolBaseQuaternion);this.pool.scale.set(simulation.poolRadius*.96,simulation.poolRadius*.96,1);this.poolMaterial.opacity=.48+simulation.topMelt*.42;const innerPoint=this.transformHinge(0,simulation.height-simulation.poolDepth*.5,0);this.innerWall.position.copy(innerPoint);this.innerWall.quaternion.copy(this.hingeQuaternion);this.innerWall.scale.set(simulation.poolRadius,simulation.poolDepth,simulation.poolRadius);}
+        if(hasPool){const poolPoint=this.transformHinge(0,simulation.height-simulation.poolDepth+.009,0);this.pool.position.copy(poolPoint);this.group.getWorldQuaternion(this.parentQuaternion).invert();this.pool.quaternion.copy(this.parentQuaternion).multiply(this.poolBaseQuaternion);this.pool.scale.set(simulation.poolRadius*.96,simulation.poolRadius*.96,1);this.poolMaterial.opacity=.48+simulation.topMelt*.42;const innerPoint=this.transformHinge(0,simulation.height-simulation.poolDepth*.5,0);this.innerWall.position.copy(innerPoint);this.innerWall.quaternion.copy(this.hingeQuaternion);this.innerWall.scale.set(simulation.poolRadius,simulation.poolDepth,simulation.poolRadius);}
         const wickLength=.16+simulation.wickChar*.1,wickBasePoint=this.transformHinge(0,coreVisualHeight-simulation.poolDepth,0),wickBaseX=wickBasePoint.x,wickBaseY=wickBasePoint.y,wickBaseZ=wickBasePoint.z;this.wick.visible=hasCandle;this.wick.scale.y=wickLength;this.wick.rotation.z=.08*Math.sin(time*.7+this.index)+simulation.wickChar*.24;this.wick.rotation.x=.06*Math.cos(time*.53+this.index);this.wickEuler.set(this.wick.rotation.x,this.wick.rotation.y,this.wick.rotation.z);this.wickBaseQuaternion.setFromEuler(this.wickEuler);this.wick.quaternion.copy(this.hingeQuaternion).multiply(this.wickBaseQuaternion);this.wickTip.set(0,wickLength*.5,0).applyQuaternion(this.wick.quaternion);this.wick.position.set(wickBaseX+this.wickTip.x,wickBaseY+this.wickTip.y,wickBaseZ+this.wickTip.z);
         const char=clamp(simulation.wickChar+smoothstep(180,500,simulation.wickTemperature)*.35,0,1);this.wickMaterial.color.setRGB(lerp(.93,.07,char),lerp(.9,.05,char),lerp(.8,.035,char));
         if(simulation.dualBurn){const upperFlame=this.transformHinge(0,simulation.upperFront,0);this.flame.group.position.copy(upperFlame);const lowerFlame=this.transformHinge(0,simulation.lowerFront,0);this.midFlame.group.position.copy(lowerFlame);}else this.flame.group.position.set(this.wick.position.x+this.wickTip.x,this.wick.position.y+this.wickTip.y-.025,this.wick.position.z+this.wickTip.z);
@@ -698,7 +711,11 @@
     window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setSize(window.innerWidth,window.innerHeight);});document.addEventListener('visibilitychange',()=>{lastTime=performance.now();accumulator=0;});
 
     const flameWorldA=new THREE.Vector3(),flameWorldB=new THREE.Vector3();
-    function updateLocalGravity(view){view.group.updateWorldMatrix(true,false);view.gravityMatrix.copy(view.group.matrixWorld).invert();view.localGravity.set(0,-1,0).transformDirection(view.gravityMatrix).normalize();}
+    function updateLocalGravity(view){
+      view.group.updateWorldMatrix(true,false);view.gravityMatrix.copy(view.group.matrixWorld);const simulation=view.simulation;
+      if(simulation.hingeActive){view.transformHinge(0,Math.max(0,simulation.height-simulation.poolDepth),0);view.gravityHingeMatrix.makeRotationFromQuaternion(view.hingeQuaternion);view.gravityMatrix.multiply(view.gravityHingeMatrix);}
+      view.gravityMatrix.invert();view.localGravity.set(0,-1,0).transformDirection(view.gravityMatrix).normalize();
+    }
     function updateFireSpread(){
       candles.forEach(candle=>{candle.externalFlame=0;candle.group.updateWorldMatrix(true,false);});
       for(const source of candles){
@@ -740,7 +757,7 @@
       updateShellContacts();candles.forEach(updateLocalGravity);
       while(accumulator>=stepDt&&steps<1800){updateEnvironment(stepDt);updateFireSpread();candles.forEach(prepareRestContact);candles.forEach(candle=>candle.simulation.step(stepDt,lighterCandle===candle?candle.lighterAim:null,environment,candle.localGravity,candle.externalFlame));candles.forEach(candle=>{if(candle.stackedOn)updateStackPhysics(candle,stepDt);});accumulator-=stepDt;steps++;}if(steps>=1800)accumulator=Math.min(accumulator,stepDt*1800);
       candles.forEach(candle=>{
-        while(candle.simulation.events.length){const event=candle.simulation.events.shift();if(event==='hinged')setHint(`<strong>Lokales Abknicken:</strong> Kerze ${candle.index+1} gibt in der geschwächten Mittelschicht nach; der untere Teil bleibt stehen.`);if(event==='suffocated')setHint(`<strong>Sauerstoffreserve aufgebraucht:</strong> Der Aufsatz hat die Flamme von Kerze ${candle.index+1} erst nach einer Verzögerung erstickt.`);if(event==='toppled')setHint(`<strong>Struktur versagt:</strong> Kerze ${candle.index+1} ist vollständig umgekippt.`);if(event==='spread-ignited')setHint(`<strong>Feuer übergesprungen:</strong> Eine benachbarte Flamme hat Kerze ${candle.index+1} gezündet.`);if(event==='mid-ignited')setHint(`<strong>Mitteldocht entzündet:</strong> Zwei Brandfronten öffnen den Kerzenkörper in beide Richtungen.`);if(event==='ignited')setHint(`<strong>Kerze ${candle.index+1} brennt:</strong> Der Docht ist gezündet und flüssiges Wachs wird nachgeführt.`);if(event==='extinguished')setHint(`<strong>Kerze ${candle.index+1} erloschen:</strong> Docht, Wachsvorrat oder Wind beenden die Flamme.`);}
+        while(candle.simulation.events.length){const event=candle.simulation.events.shift();if(event==='draining')setHint(`<strong>Reservoir läuft über:</strong> Kerze ${candle.index+1} verliert an der tiefsten Kante Wachs; die Resthöhe nimmt dadurch schnell ab.`);if(event==='hinged')setHint(`<strong>Lokales Abknicken:</strong> Kerze ${candle.index+1} gibt in der geschwächten Mittelschicht nach; der untere Teil bleibt stehen.`);if(event==='suffocated')setHint(`<strong>Sauerstoffreserve aufgebraucht:</strong> Der Aufsatz hat die Flamme von Kerze ${candle.index+1} erst nach einer Verzögerung erstickt.`);if(event==='toppled')setHint(`<strong>Struktur versagt:</strong> Kerze ${candle.index+1} ist vollständig umgekippt.`);if(event==='spread-ignited')setHint(`<strong>Feuer übergesprungen:</strong> Eine benachbarte Flamme hat Kerze ${candle.index+1} gezündet.`);if(event==='mid-ignited')setHint(`<strong>Mitteldocht entzündet:</strong> Zwei Brandfronten öffnen den Kerzenkörper in beide Richtungen.`);if(event==='ignited')setHint(`<strong>Kerze ${candle.index+1} brennt:</strong> Der Docht ist gezündet und flüssiges Wachs wird nachgeführt.`);if(event==='extinguished')setHint(`<strong>Kerze ${candle.index+1} erloschen:</strong> Docht, Wachsvorrat oder Wind beenden die Flamme.`);}
         if(candle.stackedOn){if(candle.attached)updateStackTransform(candle);}else updateCandleTransform(candle);candle.update(now/1000,realDt,speed);
       });
       lighterFlame.uniforms.uTime.value=now/1000;lighterFlame.uniforms.uStrength.value=lighterCandle&&lighterCandle.lighterAim?1:0;controls.update();renderer.render(scene,camera);uiClock+=realDt;if(uiClock>.1){updateUI();uiClock=0;}
